@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banca de inversión, ofertas públicas y negociación bursátil · Síntesis ejecutiva</title>
+<meta name="description" content="Síntesis ejecutiva de la sesión de repaso de Instituciones Financieras y Mercado de Capitales (MBA, Módulo 9, INCAE), con los fundamentos de las sesiones 1 a 18.">
+<style>
+/* Paleta tomada de la guía original (vino, oliva, oro, arena, tomate) sobre superficie neutra. */
+:root{
+  --paper:#FAF8F5; --card:#FFFFFF; --ink:#2A2522; --ink2:#5E4A38; --muted:#7F6042;
+  --wine:#7B2549; --wine-mark:#9C3560; --wine-tint:#F6ECF0;
+  --olive:#7E8022; --pine:#374518; --olive-tint:#F3F4E6;
+  --gold:#D7AF5D; --gold-tint:#FBF5E6; --sand:#B38E6A; --sand-tint:#F5EEE6;
+  --tomato:#B84200; --tomato-tint:#FCEFE6; --line:#E4DDD3;
+  --radius:10px; --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--wine)} a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px} .skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+
+/* Cabecera */
+.hero{border-bottom:1px solid var(--line);background:var(--card)}
+.hero .wrap{padding-top:40px;padding-bottom:32px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 12px;color:var(--wine);letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:1.08rem;max-width:68ch;margin:0;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+
+/* Navegación */
+.toc{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc ol{display:flex;gap:4px;margin:0;padding:8px 0;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.toc a{display:block;white-space:nowrap;padding:6px 11px;border-radius:999px;font-size:.84rem;text-decoration:none;color:var(--ink2)}
+.toc a:hover{background:var(--sand-tint);color:var(--wine)}
+
+/* Secciones */
+main{padding:8px 0 56px}
+section.block{padding:40px 0 8px;border-top:1px solid var(--line)}
+section.block:first-of-type{border-top:0}
+.kicker{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 4px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 8px;color:var(--wine);text-wrap:balance}
+h3{font-size:1.05rem;margin:0 0 8px;color:var(--ink)}
+h4{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.intro{max-width:72ch;color:var(--ink2);margin:0 0 20px}
+p{margin:0 0 12px} ul,ol{margin:0 0 12px;padding-left:1.25em} li{margin:0 0 5px}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));margin:0 0 16px}
+.cols.wide{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card>:last-child{margin-bottom:0}
+
+/* Cifras clave */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));margin:0 0 16px;padding:0;list-style:none}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sand);border-radius:var(--radius);padding:14px 16px;margin:0}
+.kpi .n{display:block;font-size:1.9rem;line-height:1.1;font-weight:650;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi .l{display:block;font-size:.88rem;color:var(--ink);margin-top:4px;line-height:1.35}
+
+/* Ideas de la síntesis */
+.ideas{counter-reset:i;list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.ideas li{counter-increment:i;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px 14px 58px;position:relative;margin:0}
+.ideas li::before{content:counter(i);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--wine-tint);color:var(--wine);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.ideas b{color:var(--wine)}
+
+/* Listas de definición */
+dl.kv{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:0;margin:0}
+dl.kv dt{font-weight:600;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+dl.kv dd{margin:0;padding:9px 0;border-top:1px solid var(--line);color:var(--ink2)}
+dl.kv dt:first-of-type,dl.kv dt:first-of-type+dd{border-top:0}
+dl.gloss{display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin:0}
+dl.gloss div{border-left:3px solid var(--sand);padding:2px 0 2px 12px}
+dl.gloss dt{font-weight:650;color:var(--ink)} dl.gloss dd{margin:0;color:var(--ink2);font-size:.94rem}
+
+/* Tablas */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+caption{caption-side:top;text-align:left;padding:14px 16px 10px;font-weight:650;color:var(--ink)}
+caption small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+th,td{padding:10px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{background:var(--sand-tint);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:650;white-space:nowrap}
+tbody th{font-weight:650;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick>*{background:var(--gold-tint)} tr.pick th{box-shadow:inset 3px 0 0 var(--gold)}
+tfoot td{font-size:.84rem;color:var(--muted);background:var(--paper)}
+
+/* Avisos: siempre con etiqueta de texto, nunca solo color */
+.note{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:var(--radius);padding:12px 16px;margin:0 0 16px}
+.note.exam{border-left-color:var(--wine);background:var(--wine-tint)}
+.note.warn{border-left-color:var(--tomato);background:var(--tomato-tint)}
+.note.ok{border-left-color:var(--olive);background:var(--olive-tint)}
+.note>:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-right:6px;color:var(--ink2)}
+.exam .tag{color:var(--wine)} .warn .tag{color:var(--tomato)} .ok .tag{color:var(--pine)}
+
+/* Citas de tiempo y fuente */
+.ts{font:500 .76rem/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--muted);font-style:normal}
+.ts::before{content:"⟨"} .ts::after{content:"⟩"}
+.formula{font:600 1.05rem/1.5 "Cambria Math",Cambria,Georgia,serif;background:var(--sand-tint);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+
+/* Pasos */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:0;font-size:.92rem;color:var(--ink2)}
+.steps li::before{content:"Paso " counter(s);display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.steps b{display:block;color:var(--ink)}
+
+/* Barras del libro de órdenes: compra y venta, con el valor siempre en texto */
+.legend{display:flex;gap:16px;font-size:.84rem;color:var(--ink2);padding:0 16px 10px;margin:0;list-style:none}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:2px;min-width:150px}
+.bar{height:9px;border-radius:0 4px 4px 0;min-width:2px}
+.bar.buy,.legend .buy{background:var(--wine-mark)} .bar.sell,.legend .sell{background:var(--olive)}
+
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.86rem}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr} dl.kv dd{border-top:0;padding-top:0} .hero .wrap{padding-top:28px}}
+@media (pointer:coarse){.toc a{padding:12px 14px}} /* pantallas táctiles: botones del menú de 44 px de alto */
+@media print{.toc,.skip{display:none} body{background:#fff;font-size:11pt} .card,.kpi,.tbl,.note,.steps li,.ideas li{break-inside:avoid} section.block{padding-top:18px} a{color:inherit;text-decoration:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Instituciones Financieras y Mercado de Capitales · MBA Módulo 9 · INCAE</p>
+    <h1>Banca de inversión, ofertas públicas y negociación bursátil</h1>
+    <p class="lede">Síntesis ejecutiva de la sesión de repaso final: qué hace un banco de inversión, quién carga el riesgo de una colocación, en qué se diferencian las ofertas públicas y cómo fija la bolsa el precio de apertura y de cierre. Al final, los fundamentos del curso que sostienen cada idea.</p>
+    <ul class="meta">
+      <li><b>Fuente principal:</b> transcripción «Repaso Sesión» (42 min)</li>
+      <li><b>Apoyo:</b> 16 transcripciones de clase, 3 notas técnicas del profesor y la guía HTML del curso</li>
+      <li><b>Citas:</b> <cite class="ts">Repaso 36:19</cite> = minuto de la grabación</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <ol>
+      <li><a href="#sintesis">Síntesis</a></li>
+      <li><a href="#examen">Examen</a></li>
+      <li><a href="#banca">1 · Banca de inversión</a></li>
+      <li><a href="#colocacion">2 · Colocación</a></li>
+      <li><a href="#lista">3 · ¿Lista para la bolsa?</a></li>
+      <li><a href="#salida">4 · Precio de salida</a></li>
+      <li><a href="#ofertas">5 · OPI, OPV, OPS, OPA</a></li>
+      <li><a href="#precios">6 · Formación de precios</a></li>
+      <li><a href="#valoracion">7 · Valoración</a></li>
+      <li><a href="#fundamentos">8 · Fundamentos del curso</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="contenido" class="wrap">
+<article>
+
+<!-- ============ SÍNTESIS ============ -->
+<section class="block" id="sintesis" aria-labelledby="h-sintesis">
+  <p class="kicker">Síntesis ejecutiva</p>
+  <h2 id="h-sintesis">Cinco ideas y diez cifras</h2>
+  <ol class="ideas">
+    <li><b>El banco de inversión diagnostica antes de colocar.</b> Primero decide si la empresa está lista para el mercado de capitales o si debe mejorar la operación y la calidad del negocio. Asesora, pero no responde por la gestión. <cite class="ts">Repaso 00:53–02:22</cite></li>
+    <li><b>El contrato reparte el riesgo de la colocación.</b> En el compromiso en firme lo carga el banco; en el mejor esfuerzo, el emisor. Entre ambos están el mínimo-máximo, el todo o nada y el respaldo (<span lang="en">standby</span>). <cite class="ts">Repaso 06:11–08:05; 13:49–14:07</cite></li>
+    <li><b>Las ofertas públicas no son intercambiables.</b> La OPI ocurre una sola vez; la OPV cambia la propiedad; la OPS aumenta el capital; la OPA busca el control. <cite class="ts">Repaso 20:49–25:45</cite></li>
+    <li><b>El precio de apertura y de cierre sale de una regla.</b> Mayor volumen cruzable; si empata, menor desequilibrio; si empata otra vez, el precio más cercano al cierre anterior. <cite class="ts">Repaso 36:19–38:17</cite></li>
+    <li><b>Antes de mirar el mercado, se calcula qué es razonable.</b> Con la meta de crecimiento y de rentabilidad salen la retención, el dividendo, el precio esperado y la relación precio-ganancia; la diferencia con el mercado da la recomendación. <cite class="ts">S18 07:26–26:36</cite></li>
+  </ol>
+
+  <ul class="kpis" aria-label="Cifras clave del repaso">
+    <li class="kpi"><span class="n">5</span><span class="l">funciones de la banca de inversión; la primera es diagnosticar</span></li>
+    <li class="kpi"><span class="n">5</span><span class="l">comisiones: asesoría, originación, estructuración, distribución y éxito</span></li>
+    <li class="kpi"><span class="n">5</span><span class="l">modalidades de colocación, según quién asume el riesgo</span></li>
+    <li class="kpi"><span class="n">4</span><span class="l">ofertas públicas: OPI, OPV, OPS y OPA</span></li>
+    <li class="kpi"><span class="n">3</span><span class="l">criterios, en orden, para fijar el precio de una subasta</span></li>
+    <li class="kpi"><span class="n">≈ 16 %</span><span class="l">por encima del precio de emisión se estabiliza una OPI en EE. UU., en promedio</span></li>
+    <li class="kpi"><span class="n">25 %</span><span class="l">de <span lang="en">float</span> deseado para una «distribución suficiente»</span></li>
+    <li class="kpi"><span class="n">&lt; 10 %</span><span class="l">de las acciones es lo que rota en la práctica</span></li>
+    <li class="kpi"><span class="n">&gt; 30 %</span><span class="l">es toma de control en una OPA</span></li>
+    <li class="kpi"><span class="n">&lt; 10 %</span><span class="l">de minoritarios que no vendieron: venta forzosa con precio garantizado</span></li>
+  </ul>
+  <p class="intro" style="font-size:.88rem">Fuentes de las cifras: <cite class="ts">S13 07:52</cite> <cite class="ts">Repaso 04:40</cite> <cite class="ts">06:11–08:05</cite> <cite class="ts">17:00</cite> <cite class="ts">21:51–22:09</cite> <cite class="ts">26:50–27:39</cite> <cite class="ts">36:19</cite>.</p>
+</section>
+
+<!-- ============ EXAMEN ============ -->
+<section class="block" id="examen" aria-labelledby="h-examen">
+  <p class="kicker">Lo que dijo en clase</p>
+  <h2 id="h-examen">Lo que el profesor marcó para el examen</h2>
+  <p class="intro">Diez temas que señaló de forma explícita, con el minuto en que lo dijo y el enlace a la parte de este documento donde se repasan. Sus favoritos: Gordon-Shapiro, la curva de rendimientos, el forward sintético, el color del mercado, las formas de la curva y la probabilidad de un cambio de tasa. <cite class="ts">S18 20:25–20:50</cite></p>
+
+  <div class="tbl">
+    <table>
+      <caption>Temas señalados</caption>
+      <thead><tr><th scope="col">Tema</th><th scope="col">Qué dijo</th><th scope="col">Dónde repasarlo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Precio de apertura con el libro de órdenes</th><td>«Eso es una pregunta de examen de la bolsa.» <cite class="ts">Repaso 36:11</cite></td><td><a href="#precios">Sección 6</a></td></tr>
+        <tr><th scope="row">La ficha de Gordon-Shapiro</th><td>«Hagan la ficha… y lo repiten en el examen.» La retención sale con solo dos datos. <cite class="ts">S18 09:09; 26:13</cite></td><td><a href="#valoracion">Sección 7</a></td></tr>
+        <tr><th scope="row">Curva invertida</th><td>La tasa a 10 años menos la de 2 años es negativa. Puede pedir interpretar una curva o dos sucesivas. <cite class="ts">S18 34:19–35:42</cite> <cite class="ts">S15 08:57</cite></td><td><a href="#eje-tasas">Eje 2</a></td></tr>
+        <tr><th scope="row">Probabilidad de un cambio de tasa</th><td>«No es que el examen es de demostrarla, es de aplicarla.» <cite class="ts">S18 37:18</cite></td><td><a href="#eje-tasas">Eje 2</a></td></tr>
+        <tr><th scope="row">Forward implícito y sintético</th><td>Quizá el único cálculo; se lee con el color del mercado. <cite class="ts">S11 42:04</cite> <cite class="ts">S15 59:19</cite></td><td><a href="#eje-tasas">Eje 2</a></td></tr>
+        <tr><th scope="row">Factor de <span lang="en">goodwill</span></th><td>Patrimonio de 10 millones, rentabilidad de 13 % y mercado de 8 %. <cite class="ts">S17 1:14:01</cite></td><td><a href="#valoracion">Sección 7</a></td></tr>
+        <tr><th scope="row">La variable más importante</th><td>El ROI: «obsesivo, compulsivo con el ROI». <cite class="ts">S17 41:55</cite></td><td><a href="#valoracion">Sección 7</a></td></tr>
+        <tr><th scope="row">Caso Blaine Kitchenware</th><td>«Lean lo que dice en la página 13.» Preguntas sobre detalles del caso, como qué dijo el tesorero. <cite class="ts">Repaso 28:08; 39:59</cite> <cite class="ts">S16 1:11:58</cite></td><td><a href="#eje-riesgos">Eje 5</a></td></tr>
+        <tr><th scope="row">El ancla</th><td>El dinero no es el ancla. <cite class="ts">S1 24:38</cite></td><td><a href="#eje-liquidez">Eje 1</a></td></tr>
+        <tr><th scope="row">Diagnóstico de país</th><td>Cinco variables en series de 3 a 5 años, con cambios significativos. <cite class="ts">S3 16:37–27:00</cite></td><td><a href="#eje-liquidez">Eje 1</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Formato, tal como lo anunció</h3>
+    <dl class="kv">
+      <dt>Fecha y partes</dt><dd>15 de diciembre, presencial, con selección múltiple y desarrollo. <cite class="ts">S15 59:06</cite></dd>
+      <dt>Tipo de pregunta</dt><dd>«Más cualitativo, de interpretación.» <cite class="ts">S11 41:54</cite></dd>
+      <dt>Material</dt><dd>En la Sesión 18 dice que es a libro abierto y que se puede consultar la nota; en la Sesión 16, que es sin computadora. <cite class="ts">S18 30:48</cite> <cite class="ts">S16 1:11:58</cite></dd>
+      <dt>Tono</dt><dd>«No hay trampas.» <cite class="ts">Repaso 42:41</cite></dd>
+    </dl>
+    <p style="margin-top:12px">Son anuncios hechos en clase a lo largo del curso: confirma el formato final con el programa o con el profesor.</p>
+  </div>
+</section>
+
+<!-- ============ 1 · BANCA DE INVERSIÓN ============ -->
+<section class="block" id="banca" aria-labelledby="h-banca">
+  <p class="kicker">Sección 1</p>
+  <h2 id="h-banca">Qué hace la banca de inversión y cómo cobra</h2>
+  <p class="intro">El punto de partida es siempre un diagnóstico de la condición financiera. Hablar de la calidad del negocio es hablar del rol de fundamento; ir al mercado es trabajar las fuentes de valor y la contribución de la estructura financiera. <cite class="ts">Repaso 00:59–01:26</cite></p>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-func">
+      <h3 id="h-func">Las cinco funciones</h3>
+      <dl class="kv">
+        <dt>1 · Asesoría</dt><dd>Diagnóstico: ¿la empresa está lista para el mercado o debe mejorar primero la operación? El propósito es primero mejorar la empresa. <cite class="ts">Repaso 00:53–01:15</cite> <cite class="ts">S13 07:52</cite></dd>
+        <dt>2 · Acceso al mercado de capitales</dt><dd>Bonos y acciones. Aquí entra la suscripción (<span lang="en">underwriting</span>): estructura y distribuye la emisión. Lo que más se coloca son bonos corporativos. <cite class="ts">Repaso 02:22–02:50</cite></dd>
+        <dt>3 · Fusiones y adquisiciones</dt><dd>Fuera de la bolsa. Una fusión se reparte con el método del <span lang="en">goodwill</span> o superrendimiento; en una adquisición se negocia el valor estratégico. <cite class="ts">S1 1:12:25</cite> <cite class="ts">S13 58:18</cite> <cite class="ts">S17 1:04:29</cite></dd>
+        <dt>4 · Financiamiento a la medida</dt><dd>Colocación privada: calzar una empresa con un inversionista específico, para volúmenes muy grandes o empresas que no quieren cotizar. <cite class="ts">S1 1:12:37</cite> <cite class="ts">S13 1:01:29</cite></dd>
+        <dt>5 · Asesoría legal y regulatoria</dt><dd>Regulación, gobierno corporativo y criterios ESG. <cite class="ts">S1 1:13:25</cite> <cite class="ts">S13 1:03:21</cite></dd>
+      </dl>
+      <p style="margin-top:12px">En una colocación, el banco estima el riesgo financiero: cómo anda la economía, cuál sería el costo de la deuda y qué precio es razonable por las acciones. Luego conecta al emisor con inversionistas institucionales y minoristas. <cite class="ts">Repaso 02:50–03:47</cite></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-eng">
+      <h3 id="h-eng">El contrato (<span lang="en">engagement letter</span>)</h3>
+      <dl class="kv">
+        <dt>Alcance</dt><dd>Qué tarea se va a realizar, la información que se entrega y las contrapartes que se identifican. <cite class="ts">01:33; 04:02–04:11</cite></dd>
+        <dt>Exclusividad y confidencialidad</dt><dd>Se pactan por escrito desde el inicio. <cite class="ts">01:33; 04:11–04:18</cite></dd>
+        <dt>Honorarios</dt><dd>Se fijan por adelantado: anticipo (cargo fijo) y parte de éxito. <cite class="ts">01:33; 05:21</cite></dd>
+        <dt>Responsabilidad</dt><dd>El banco recomienda, pero no responde por la gestión comercial ni financiera. Tampoco por datos incorrectos o contingencias que la gerencia no reveló. <cite class="ts">01:56–02:22; 04:18–04:40</cite></dd>
+      </dl>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Comisiones de una colocación<small>El profesor anuncia cuatro tipos y enumera cinco. <cite class="ts">Repaso 04:40–05:21</cite></small></caption>
+      <thead><tr><th scope="col">Comisión</th><th scope="col">Qué remunera</th><th scope="col">Cuándo se paga</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Asesoría</th><td>Recomendaciones generales</td><td>Obligatoria</td></tr>
+        <tr><th scope="row">Originación</th><td>Identificar las oportunidades</td><td>Obligatoria</td></tr>
+        <tr><th scope="row">Estructuración</th><td>El diseño específico de la colocación</td><td>Obligatoria</td></tr>
+        <tr><th scope="row">Distribución</th><td>La colocación misma; generalmente se la lleva la casa de valores</td><td>Obligatoria</td></tr>
+        <tr><th scope="row">Éxito</th><td>El resultado de la colocación</td><td>Al final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="note warn"><p><span class="tag">Riesgo de costo</span>Una emisión de bonos anunciada al 7 % puede terminar con un costo efectivo mayor por comisiones y gastos. Por eso se pacta un tope de gastos. <cite class="ts">Repaso 05:21–06:08</cite></p></div>
+    <div class="note"><p><span class="tag">Regulación</span>Un banco de inversión solo coloca directamente fuera de bolsa (<span lang="en">over the counter</span>). Si la emisión va por bolsa, tiene que pasar por una casa de valores. Por conflicto de interés, no negocia más del 20 % de lo que estructuró. <cite class="ts">Repaso 03:16–04:01</cite> <cite class="ts">S1 1:14:23</cite></p></div>
+  </div>
+</section>
+
+<!-- ============ 2 · COLOCACIÓN ============ -->
+<section class="block" id="colocacion" aria-labelledby="h-coloc">
+  <p class="kicker">Sección 2</p>
+  <h2 id="h-coloc">Cinco modalidades de colocación: quién asume el riesgo</h2>
+  <p class="intro">La modalidad de suscripción define cómo se reparte el riesgo de la colocación entre el emisor y el banco. La elección depende de la calidad de la emisión y del momento del mercado.</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Modalidades de suscripción<small>Clase <cite class="ts">Repaso 06:11–08:05; 13:49–15:11</cite> y nota técnica «Banca de inversión y OPI», § 2.</small></caption>
+      <thead><tr><th scope="col">Modalidad</th><th scope="col">Cómo funciona</th><th scope="col">Asume el riesgo</th><th scope="col">Garantía de capital</th><th scope="col">Uso habitual</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">En firme <small lang="en">(firm commitment)</small></th><td>El banco compra toda la emisión por adelantado con descuento y la revende. En clase: acciones de 25 compradas a 20.</td><td>Banco</td><td>Alta (100 %)</td><td>Empresas grandes, emisiones consolidadas</td></tr>
+        <tr><th scope="row">Mejor esfuerzo <small lang="en">(best efforts)</small></th><td>El banco coloca lo máximo posible sin garantizar el total. La emisión puede ser buena, pero no es el momento.</td><td>Emisor</td><td>Ninguna</td><td>Emisiones pequeñas, mercados emergentes o volátiles</td></tr>
+        <tr><th scope="row">Todo o nada <small lang="en">(all-or-none)</small></th><td>Si no se alcanza el interés requerido, la emisión se retira: ir al mercado y no colocar daña la reputación.</td><td>Emisor</td><td>Condicionada al 100 %</td><td>Proyectos que requieren un monto exacto</td></tr>
+        <tr><th scope="row">Mínimo-máximo <small lang="en">(mini-maxi)</small></th><td>Un mínimo de interés para salir y un máximo de lo que se quiere captar. Con mucha demanda hay sobresuscripción.</td><td>Emisor</td><td>Parcial (el mínimo)</td><td>Emisiones con presupuesto flexible</td></tr>
+        <tr><th scope="row">De respaldo <small lang="en">(standby)</small></th><td>El banco toma la parte que no se coloque y la lleva a su balance; también puede darle derecho a colocar más acciones.</td><td>Banco, sobre el remanente</td><td>Alta</td><td>Ampliaciones con derechos preferentes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="note"><p><span class="tag">Momento</span>La mejor época para colocar es septiembre: el hemisferio norte vuelve de vacaciones y aparecen los cierres del año, los presupuestos y las proyecciones. Noviembre es la otra ventana, por el Viernes Negro. <cite class="ts">Repaso 06:46–07:17; 17:38–17:58</cite></p></div>
+    <div class="note"><p><span class="tag">Nota técnica</span>La opción <span lang="en">greenshoe</span> permite al sindicato colocador sobreasignar hasta un 15 % adicional y recomprarlo si el precio cae en los primeros días. <cite class="ts">Nota BI-OPI § 4</cite></p></div>
+  </div>
+</section>
+
+<!-- ============ 3 · ¿LISTA PARA LA BOLSA? ============ -->
+<section class="block" id="lista" aria-labelledby="h-lista">
+  <p class="kicker">Sección 3</p>
+  <h2 id="h-lista">¿Está lista la empresa para ir a la bolsa?</h2>
+  <p class="intro">Detrás de toda oferta hay un análisis estratégico y una valoración preliminar con múltiplos y transacciones comparables. El más usado es el EBITDA, y es solo preliminar: está «al inicio de la película», antes del EBIT y del ROI, y faltan la estrategia, las obligaciones y la retención de utilidades para saber cuánto recibe el accionista. <cite class="ts">Repaso 08:29–09:07</cite></p>
+
+  <div class="tbl">
+    <table>
+      <caption>Colocación privada frente a oferta pública inicial<small><cite class="ts">Repaso 09:19–11:29</cite></small></caption>
+      <thead><tr><th scope="col">Criterio</th><th scope="col">Colocación privada</th><th scope="col">Oferta pública inicial (OPI)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Canal</th><td>Bancos, fondos de inversión y puestos de bolsa con sus clientes</td><td>Mercado de valores</td></tr>
+        <tr><th scope="row">Instrumentos</th><td>Deuda o acciones (capital total)</td><td>Deuda o acciones</td></tr>
+        <tr><th scope="row">Información</th><td>Los títulos no se hacen públicos</td><td>Registro, mucha información y obligación de mantenerla al día</td></tr>
+        <tr><th scope="row">Liquidez del título</th><td>Limitada</td><td>Alta: se puede comprar y vender</td></tr>
+        <tr><th scope="row">Freno típico</th><td>—</td><td>A muchas empresas no les gusta revelar información</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-ciclo">
+      <h3 id="h-ciclo">El ciclo financiero manda</h3>
+      <ul>
+        <li>Si hay mucha vulnerabilidad en el ROI, la empresa no está lista: hace falta estabilidad en los flujos. <cite class="ts">11:33–11:55</cite></li>
+        <li>La deuda está «al final de la película», y primero se prefiere emitir bonos antes que acciones. <cite class="ts">11:55–12:04</cite></li>
+        <li>Para llegar a la bolsa no hay que ser una empresa de valor, sino una que ofrezca crecimiento con control de la operación. <cite class="ts">12:55–13:15</cite></li>
+      </ul>
+      <h4>Tres condiciones para emitir deuda</h4>
+      <ol>
+        <li>El costo es razonable.</li>
+        <li>Queda capacidad de endeudamiento.</li>
+        <li>Mejora la eficiencia. <cite class="ts">12:04–12:19</cite></li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="h-pecados">
+      <h3 id="h-pecados">Los tres pecados capitales de la deuda</h3>
+      <p>Endeudarse para:</p>
+      <ol>
+        <li>tener efectivo,</li>
+        <li>repagar otras deudas,</li>
+        <li>pagar dividendos. <cite class="ts">12:26–12:36</cite></li>
+      </ol>
+      <div class="note" style="margin-top:12px"><p><span class="tag">En la bolsa</span>No se habla de medidas académicas de costo de capital: el mercado quiere saber la tasa efectiva del bono y el rendimiento efectivo de la acción. <cite class="ts">10:48–11:07</cite></p></div>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Ventajas y desventajas de salir a bolsa<small><cite class="ts">Repaso 10:18; 12:39–13:46</cite></small></caption>
+      <thead><tr><th scope="col">Ventajas</th><th scope="col">Desventajas</th></tr></thead>
+      <tbody>
+        <tr><td>Inyecta capital de inmediato</td><td>Altos costos de emisión y gastos legales</td></tr>
+        <tr><td>Impulsa el crecimiento de una empresa con buenos flujos y oportunidades</td><td>Los accionistas hacen pública una parte de la empresa y podrían perder el control</td></tr>
+        <tr><td>Da liquidez a los títulos</td><td>Toda la información relevante queda a disposición del mercado, en «Relaciones con inversionistas»</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 4 · PRECIO DE SALIDA ============ -->
+<section class="block" id="salida" aria-labelledby="h-salida">
+  <p class="kicker">Sección 4</p>
+  <h2 id="h-salida">Precio de salida, <span lang="en">road show</span> y prospecto</h2>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-valor">
+      <h3 id="h-valor">Ir a la bolsa es recuperar valor</h3>
+      <p>Si para el dueño la acción vale 15 y los inversionistas de cartera, que esperan un rendimiento más bajo, están dispuestos a pagar 20, vender un poco más recupera esos 5, que son parte del <span lang="en">goodwill</span>. Que la acción valga más en el mercado significa alfa positivo. <cite class="ts">14:07–14:51</cite></p>
+      <h4>Infravaloración estratégica</h4>
+      <p>El banco dice que la acción debería estar en 18 y la vende inicialmente en 14 para crear interés. Hay una ganancia inmediata que alimenta el exceso de optimismo; la acción sube, luego baja y se estabiliza. En Estados Unidos, en promedio, queda un 16 % por encima del precio de emisión. <cite class="ts">16:29–17:12</cite></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-quien">
+      <h3 id="h-quien">Quién entra y cuándo</h3>
+      <ul>
+        <li><b>Al principio</b> entran los chartistas, los de análisis técnico, que buscan oportunidades de corto plazo. <cite class="ts">17:12–17:20</cite></li>
+        <li><b>El inversionista bien asesorado</b> entra al puro inicio, cuando el precio está muy bajo, o cuando la acción ya se estabilizó; nunca en el máximo. <cite class="ts">17:20–17:38</cite></li>
+        <li><b>Quien compró a precios altos</b> tiene menor rendimiento de largo plazo. Con el mercado estabilizado hay menos volatilidad y menos riesgo. <cite class="ts">17:58–18:22</cite></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Perfil del inversionista: a quién se le presenta la emisión<small>El <span lang="en">road show</span> debe presentar las cosas como son, porque puede haber fraude, conflictos de interés o información engañosa, y saber para quién es la oferta. <cite class="ts">Repaso 15:16–16:29</cite></small></caption>
+      <thead><tr><th scope="col">Perfil</th><th scope="col">Qué prefiere</th><th scope="col">Probabilidad que exige para mover su cartera</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Conservador</th><td>Instrumentos de la banca y activos libres de riesgo</td><td>95 % a 96 %</td></tr>
+        <tr><th scope="row">Moderado</th><td>Índices y fondos cotizados</td><td>85 %</td></tr>
+        <tr><th scope="row">Agresivo</th><td>Escoge sectores o activos</td><td>70 %</td></tr>
+        <tr><th scope="row">Sofisticado</th><td>Más riesgo: empresas específicas, otros mercados, inversiones alternativas</td><td>50 %: conoce los fundamentos y la curva</td></tr>
+        <tr><th scope="row">Profesional</th><td>Apalancamiento, posiciones cortas y derivados</td><td>Menos de 50 %: cubre el riesgo con derivados</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Preferencias: <cite class="ts">Repaso 15:49–16:16</cite> <cite class="ts">S2 1:11:42</cite> <cite class="ts">S16 22:51–25:52</cite>. Umbrales: <cite class="ts">S4 21:21</cite> <cite class="ts">S5 56:13–59:54</cite> <cite class="ts">S10 22:19</cite>; el audio de esas cifras está degradado y las sesiones no coinciden del todo, así que valen como orden de magnitud. Con el 68 % del ejemplo de la Sesión 5, solo cambian su cartera el sofisticado y el profesional. <cite class="ts">S5 1:00:02–1:01:39</cite> El ejemplo del repaso: a un grupo conservador no se le ofrece una empresa nueva con 30 % de rentabilidad sin decirle cuánto riesgo hay. <cite class="ts">Repaso 16:16–16:29</cite></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-prospecto">
+      <h3 id="h-prospecto">Qué lleva el prospecto</h3>
+      <p>Un resumen y un libro de 100 a 300 páginas que el regulador debe aprobar. <cite class="ts">18:22; 23:02–23:16</cite></p>
+      <ul>
+        <li>Descripción de la empresa e indicadores clave.</li>
+        <li>Entorno y tesis de inversión: dónde está el valor.</li>
+        <li>Fuentes de valor: ROI, ROE y ROA; relación precio-ganancia. Si aparece en 18, ¿es mucho o poco? Se responde con la fórmula de la sección 7. <cite class="ts">18:43–19:39</cite></li>
+        <li>Evaluación estratégica: potencial de crecimiento y estructura financiera.</li>
+        <li>Mapa de riesgos y cómo se controlan o mitigan.</li>
+        <li>Proyecciones y simulación: nivel óptimo de endeudamiento, razón de liquidez y eficacia. <cite class="ts">18:24–20:41</cite></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-riesgos5">
+      <h3 id="h-riesgos5">Cinco formas de gestionar un riesgo</h3>
+      <ol>
+        <li><b>Asumir</b> los que se pueden asumir.</li>
+        <li><b>Controlar</b> los que se pueden controlar.</li>
+        <li><b>Mitigar</b>.</li>
+        <li><b>Transferir</b>.</li>
+        <li><b>Evitar</b>.</li>
+      </ol>
+      <p>Todo parte de un mapeo de riesgos bien establecido. <cite class="ts">20:02–20:30</cite></p>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 5 · OFERTAS ============ -->
+<section class="block" id="ofertas" aria-labelledby="h-ofertas">
+  <p class="kicker">Sección 5</p>
+  <h2 id="h-ofertas">OPI, OPV, OPS y OPA: quién ofrece, qué acciones y qué pasa con el capital</h2>
+  <p class="intro">La diferencia está en quién lanza la oferta (la empresa o un tercero), si se emiten acciones nuevas o se negocian las existentes, y el objetivo de la operación.</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Comparativo de ofertas públicas<small>Clase <cite class="ts">Repaso 20:49–28:43</cite> y nota técnica «Comparativo de operaciones bursátiles».</small></caption>
+      <thead><tr><th scope="col">Oferta</th><th scope="col">Qué es</th><th scope="col">Quién la lanza</th><th scope="col">Acciones</th><th scope="col">Efecto en el capital</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">OPI <small>(inicial)</small></th><td>La primera salida a bolsa. Ocurre una sola vez.</td><td>La empresa o sus socios iniciales</td><td>Nuevas o existentes</td><td>Aumenta si se emiten nuevas; si no, cambia de manos</td></tr>
+        <tr><th scope="row">OPV <small>(venta)</small></th><td>Un accionista o grupo relevante vende de golpe una parte importante. No se hace en bolsa, pero es un hecho relevante que se comunica al regulador.</td><td>Accionistas actuales</td><td>Existentes</td><td>No cambia: cambia la propiedad</td></tr>
+        <tr><th scope="row">OPS <small>(suscripción)</small></th><td>Levantamiento de capital de una empresa que ya cotiza.</td><td>La empresa</td><td>Nuevas</td><td>Aumenta y diluye a quien no acude</td></tr>
+        <tr><th scope="row">OPA <small>(adquisición)</small></th><td>Oferta para comprar acciones de una empresa cotizada. Siempre con motivación de control.</td><td>Un tercero</td><td>Existentes</td><td>No cambia: cambia el dueño</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Proceso de una oferta de venta o de suscripción</h3>
+  <ol class="steps">
+    <li><b>Folleto</b>Cumplir los requisitos legales y regulatorios; el regulador aprueba el folleto. <cite class="ts">22:51–23:16</cite></li>
+    <li><b>Mandatos</b>Órdenes iniciales revocables que miden el interés. Si no alcanza, se retira la emisión. <cite class="ts">23:16–23:52</cite></li>
+    <li><b>Tope minorista</b>El banco fija un precio máximo para el tramo minorista: pequeños inversionistas y empleados. <cite class="ts">23:52–24:55</cite></li>
+    <li><b>Solicitudes</b>La orden ya es en firme: no hay salida. <cite class="ts">24:55–25:19</cite></li>
+    <li><b>Prorrateo</b>Si hay exceso de demanda, se reparte. <cite class="ts">25:19</cite></li>
+    <li><b>Cotización</b>La acción empieza a negociarse en bolsa. <cite class="ts">25:19–25:30</cite></li>
+  </ol>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-opa">
+      <h3 id="h-opa">Reglas de la OPA</h3>
+      <dl class="kv">
+        <dt>Transparencia</dt><dd>Se revela en la bolsa y ante el custodio, con todos los vínculos de afinidad y consanguinidad. No vale comprar solo 2 % si, sumando socios y familiares, el grupo llega a 30 %. <cite class="ts">25:51–26:30</cite></dd>
+        <dt>Toma de control</dt><dd>Más del 30 %. <cite class="ts">27:34–27:39</cite></dd>
+        <dt>Venta forzosa</dt><dd>Nadie está obligado a vender, salvo cuando la oferta es por la totalidad y quienes no vendieron son menos del 10 % (por ejemplo, vendió el 92 %). Venden, con el precio garantizado. <cite class="ts">26:30–27:21</cite></dd>
+        <dt>Amistosa u hostil</dt><dd>La hostil es la no solicitada. La amistosa ya fue acordada, pero igual se revela. <cite class="ts">27:39–28:01</cite></dd>
+        <dt>Mejor oferta</dt><dd>Se avisa al público y se abre un plazo para que otro interesado mejore la oferta. Es protección del inversionista. <cite class="ts">28:17–28:43</cite></dd>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-float">
+      <h3 id="h-float">Distribución y liquidez</h3>
+      <p>Las empresas buscan una «distribución suficiente»: un <span lang="en">float</span> de 25 % o más da idea de buena oferta, buena demanda y liquidez. La evidencia dice que rota menos del 10 % de las acciones: muchos inversionistas de cartera las mantienen porque la acción es buena o porque no quieren realizar una pérdida. <cite class="ts">21:39–22:25</cite></p>
+      <h4>Protección de minoritarios y empleados</h4>
+      <ul>
+        <li>Tramo minorista reservado y prorrateo objetivo.</li>
+        <li>Acciones dirigidas a empleados: entre 1 % y 5 % de la OPI.</li>
+        <li>Períodos de bloqueo (<span lang="en">lock-up</span>) de 90 a 180 días para directivos y fundadores.</li>
+      </ul>
+      <p><cite class="ts">Nota BI-OPI § 4</cite></p>
+    </section>
+  </div>
+
+  <div class="note exam"><p><span class="tag">Aviso del profesor</span>Al hablar de ofertas amistosas y hostiles: «Vayan y lean lo que dice en la página 13» del caso Blaine Kitchenware. Lo repite al cierre: «podría ocurrir». <cite class="ts">Repaso 28:08; 39:59–40:12</cite></p></div>
+
+  <div class="tbl">
+    <table>
+      <caption>Split y contrasplit<small>Las ampliaciones de capital se hacen vía suscripción, reducción o compra de acciones. <cite class="ts">Repaso 28:43–30:32</cite></small></caption>
+      <thead><tr><th scope="col">Operación</th><th scope="col">Qué hace</th><th scope="col">Cuándo se usa</th><th scope="col">Efecto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Split</th><td>Divide cada acción en dos o tres. Son las mismas acciones.</td><td>El precio es muy alto (50 o 400 dólares) y aleja a los inversionistas.</td><td>Una acción de 40 dividida en dos debería valer 20, pero el mercado tiende a pagar más (en clase, hacia 30): efecto psicológico positivo. Facilita vender una parte.</td></tr>
+        <tr><th scope="row">Contrasplit</th><td>Agrupa varias acciones en una. En clase: cinco valen una.</td><td>Para concentrar la propiedad o sacar a inversionistas pequeños.</td><td>Menos acciones, de mayor valor unitario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 6 · FORMACIÓN DE PRECIOS ============ -->
+<section class="block" id="precios" aria-labelledby="h-precios">
+  <p class="kicker">Sección 6</p>
+  <h2 id="h-precios">Cómo se forma el precio: apertura, sesión y cierre</h2>
+  <p class="intro">La apertura y el cierre se fijan por subasta; la sesión, por cruce continuo de órdenes. El cierre aleatorio termina cada subasta en un segundo impredecible para que nadie meta o retire órdenes que distorsionen el precio.</p>
+
+  <div class="tbl">
+    <table>
+      <caption>Fases del mercado<small>Clase <cite class="ts">Repaso 31:23–34:01; 38:32–39:14</cite> y nota técnica «Determinación de precios», § 1 a 4.</small></caption>
+      <thead><tr><th scope="col">Fase</th><th scope="col">Mecanismo</th><th scope="col">Ejecución</th><th scope="col">Propósito</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Subasta de apertura</th><td>Unos 30 minutos de recepción de órdenes sin cruzarlas, con cierre aleatorio en los últimos 30 segundos.</td><td>Un solo precio para todas las órdenes cruzadas.</td><td>Absorber las noticias de la noche sin saltos bruscos. El precio debe quedar cerca del cierre anterior.</td></tr>
+        <tr><th scope="row">Mercado abierto</th><td>Cruce continuo con prioridad precio-tiempo. <span lang="en">Bid</span>: cuánto ofrezco pagar. <span lang="en">Ask</span>: a cuánto quiero vender.</td><td>Inmediata, a distintos precios. Los cruces no son perfectos: queda demanda u oferta pendiente.</td><td>Liquidez continua. Los diferenciales son pequeños porque al puesto de bolsa le importa el volumen.</td></tr>
+        <tr><th scope="row">Subasta de cierre</th><td>Cinco minutos más 30 segundos de cierre aleatorio. Solo se cotiza; ya no hay transacciones.</td><td>Un solo precio, fijado en un segundo impredecible.</td><td>Precio de referencia para fondos, derivados y valoración de carteras.</td></tr>
+        <tr><th scope="row">Subasta de volatilidad</th><td>Pausa durante el día cuando la volatilidad es excesiva.</td><td>Se detiene el cruce y se vuelve a subastar.</td><td>Evitar que la volatilidad afecte demasiado los precios.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note exam"><p><span class="tag">Pregunta de examen, según el profesor</span><b>¿Cuál sería el precio de apertura?</b> En cada precio, el volumen cruzable es el mínimo entre lo que se quiere comprar y lo que se quiere vender. Se elige: 1) el mayor volumen cruzable; 2) si empata, el menor desequilibrio, es decir, lo que queda sin negociar; 3) si empata otra vez, el precio más cercano al del día anterior. <cite class="ts">Repaso 36:11–38:17</cite></p></div>
+
+  <div class="tbl">
+    <table>
+      <caption>El libro de órdenes del ejemplo de clase<small>Resultado: la subasta abre en 10,10 con 500 acciones. <cite class="ts">Repaso 34:54–37:57</cite></small></caption>
+      <thead><tr><th scope="col" class="num">Precio</th><th scope="col" class="num">Compra</th><th scope="col" class="num">Venta</th><th scope="col">Libro</th><th scope="col" class="num">Volumen cruzable</th><th scope="col" class="num">Desequilibrio</th><th scope="col">Lectura</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="num">10,20</th><td class="num">200</td><td class="num">1.200</td><td><div class="bars" role="img" aria-label="Compra 200, venta 1.200"><div class="bar buy" style="width:16.7%" title="Compra: 200"></div><div class="bar sell" style="width:100%" title="Venta: 1.200"></div></div></td><td class="num">200</td><td class="num">1.000</td><td>Sobra oferta</td></tr>
+        <tr class="pick"><th scope="row" class="num">10,10</th><td class="num">500</td><td class="num">800</td><td><div class="bars" role="img" aria-label="Compra 500, venta 800"><div class="bar buy" style="width:41.7%" title="Compra: 500"></div><div class="bar sell" style="width:66.7%" title="Venta: 800"></div></div></td><td class="num"><b>500</b></td><td class="num"><b>300</b></td><td><b>Precio de apertura</b>: mayor cruce y menor desequilibrio</td></tr>
+        <tr><th scope="row" class="num">10,00</th><td class="num">900</td><td class="num">500</td><td><div class="bars" role="img" aria-label="Compra 900, venta 500"><div class="bar buy" style="width:75%" title="Compra: 900"></div><div class="bar sell" style="width:41.7%" title="Venta: 500"></div></div></td><td class="num">500</td><td class="num">400</td><td>Empata en cruce, pero deja más sin negociar</td></tr>
+        <tr><th scope="row" class="num">9,90</th><td class="num">1.200</td><td class="num">150</td><td><div class="bars" role="img" aria-label="Compra 1.200, venta 150"><div class="bar buy" style="width:100%" title="Compra: 1.200"></div><div class="bar sell" style="width:12.5%" title="Venta: 150"></div></div></td><td class="num">150</td><td class="num">1.050</td><td>Sobra demanda</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="7">Cantidades tal como se oyen en la grabación. En 10,10 se asignó 500 a la compra y 800 a la venta porque así la demanda baja y la oferta sube con el precio; el cruce (500) y el desequilibrio (300) no cambian si fuera al revés. En 9,90 la transcripción dice «9200»; el desequilibrio que cita el profesor cuadra con 1.200.</td></tr></tfoot>
+    </table>
+    <ul class="legend" aria-hidden="true"><li><i class="buy"></i>Compra</li><li><i class="sell"></i>Venta</li></ul>
+  </div>
+
+  <div class="cols wide">
+    <div class="tbl" style="margin:0">
+      <table style="min-width:420px">
+        <caption>Segundo ejemplo: subasta de cierre con cierre aleatorio<small>Órdenes acumuladas por precio. <cite class="ts">Nota Precios § 5</cite></small></caption>
+        <thead><tr><th scope="col" class="num">Precio</th><th scope="col" class="num">Compra</th><th scope="col" class="num">Venta</th><th scope="col" class="num">Se negocian</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="num">10,20</th><td class="num">100</td><td class="num">500</td><td class="num">100</td></tr>
+          <tr class="pick"><th scope="row" class="num">10,10</th><td class="num">300</td><td class="num">300</td><td class="num"><b>300</b></td></tr>
+          <tr><th scope="row" class="num">10,00</th><td class="num">450</td><td class="num">150</td><td class="num">150</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">El motor cierra a las 16:00:14, un instante aleatorio entre 16:00:00 y 16:00:30. Todas las órdenes cruzadas se liquidan a 10,10, aunque un comprador ofreciera 10,20 y un vendedor aceptara 10,00.</td></tr></tfoot>
+      </table>
+    </div>
+    <section class="card" aria-labelledby="h-ref">
+      <h3 id="h-ref">Precio de referencia</h3>
+      <ul>
+        <li>Es el cierre del día anterior: no un promedio ni una estimación. <cite class="ts">39:14–39:37</cite></li>
+        <li>Si hubo muy pocas transacciones, se usan los últimos seis meses. <cite class="ts">39:37</cite></li>
+        <li>Nunca una transacción pequeña aislada: si el precio estaba en 10 y subió a 20 porque se cotizaron dos acciones, ese 20 no sirve. <cite class="ts">39:37–39:51</cite></li>
+        <li>Por qué importa la cercanía: un salto de 10 a 8 activa la aversión a las pérdidas o el exceso de optimismo. <cite class="ts">38:11–38:32</cite></li>
+      </ul>
+      <p>Sobre la noticia de un Wall Street que opera 23 horas: habrá un cierre, pero más horas de negociación, porque los mercados están integrados y hay muchas horas de diferencia. <cite class="ts">34:01–34:39</cite></p>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 7 · VALORACIÓN ============ -->
+<section class="block" id="valoracion" aria-labelledby="h-valoracion">
+  <p class="kicker">Sección 7</p>
+  <h2 id="h-valoracion">Qué precio es razonable: la ficha de Gordon-Shapiro</h2>
+  <p class="intro">El repaso cierra con los tipos de empresa y sus múltiplos. La primera parte de esa misma clase (Sesión 18) muestra cómo, con solo la meta de crecimiento y la de rentabilidad, se obtiene una recomendación antes de ir al mercado. Son metas y presupuesto, no historia: «la historia ya fue». <cite class="ts">S18 02:39</cite></p>
+
+  <div class="cols">
+    <div class="card"><h4>Valor del patrimonio</h4><p class="formula">V<sub>E</sub> = D<sub>1</sub> ÷ (r − g)</p><p>Dividendo del próximo año sobre rendimiento exigido menos crecimiento. Supone crecimiento constante y un mercado perfecto, sin finanzas conductuales: «supuestos muy duros». <cite class="ts">S18 03:46–05:18</cite></p></div>
+    <div class="card"><h4>Retención recomendada</h4><p class="formula">b = g ÷ ROE</p><p>La razón de pago de dividendos es el resto, 1 − b. Es la primera recomendación y sale de solo dos datos. <cite class="ts">S18 07:35–08:39</cite></p></div>
+    <div class="card"><h4>Precio-ganancia fundamental</h4><p class="formula">P/G = razón de pago ÷ (r − g)</p><p>Cuando el crecimiento se acerca al rendimiento exigido, el denominador se achica y el múltiplo se dispara. <cite class="ts">S18 22:07–23:42</cite> <cite class="ts">Repaso 41:08–41:28</cite></p></div>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>De dos metas a cinco indicadores<small>Datos de clase: patrimonio 1.250.000, 96.157 acciones (valor en libros de 13 por acción), utilidad presupuestada 230.000, crecimiento 5 % y rentabilidad 12 %. <cite class="ts">S18 01:06–12:58</cite></small></caption>
+      <thead><tr><th scope="col">Indicador</th><th scope="col">Cálculo</th><th scope="col" class="num">Resultado</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Retención</th><td>5 % ÷ 12 %</td><td class="num">41,7 %</td></tr>
+        <tr><th scope="row">Razón de pago</th><td>1 − 41,7 %</td><td class="num">58,3 %</td></tr>
+        <tr><th scope="row">Dividendo</th><td>230.000 × 58,3 %</td><td class="num">≈ 134.167</td></tr>
+        <tr><th scope="row">Valor del patrimonio</th><td>134.167 ÷ (12 % − 5 %)</td><td class="num">≈ 1.916.667</td></tr>
+        <tr><th scope="row">Precio esperado por acción</th><td>1.916.667 ÷ 96.157</td><td class="num">19,9</td></tr>
+        <tr><th scope="row">Múltiplo sobre libros</th><td>19,9 ÷ 13</td><td class="num">≈ 1,5</td></tr>
+        <tr><th scope="row">Precio-ganancia</th><td>0,583 ÷ 0,07</td><td class="num">8,33</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">La transcripción dice «1.250 millones» de patrimonio y «un millón novecientos sesenta y siete» de valor; las cifras de la tabla son las que cuadran con 96.157 acciones a 13 y con la división (cálculo propio).</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Comparar con el mercado y recomendar<small>Los dos ejercicios de clase. <cite class="ts">S18 23:42–25:44; 31:14–34:11</cite></small></caption>
+      <thead><tr><th scope="col">Dato</th><th scope="col" class="num">Ejercicio 1</th><th scope="col" class="num">Ejercicio 2</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rentabilidad meta (ROE)</th><td class="num">12 %</td><td class="num">18 %</td></tr>
+        <tr><th scope="row">Crecimiento meta</th><td class="num">5 %</td><td class="num">7 %</td></tr>
+        <tr><th scope="row">Retención</th><td class="num">41,7 %</td><td class="num">≈ 38 %</td></tr>
+        <tr><th scope="row">Razón de pago</th><td class="num">58,3 %</td><td class="num">≈ 62 %</td></tr>
+        <tr><th scope="row">Precio-ganancia fundamental</th><td class="num">8,33</td><td class="num">5,63</td></tr>
+        <tr><th scope="row">Precio-ganancia de mercado</th><td class="num">12</td><td class="num">3</td></tr>
+        <tr class="pick"><th scope="row">Lectura</th><td style="text-align:right"><b>Sobrevalorada: si la tengo, vendo</b></td><td style="text-align:right"><b>Subvalorada: compro o mantengo, y sé esperar</b></td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Sobre el ejercicio 1: es tan evidente que uno se paraliza pensando que no puede ser tan fácil. <cite class="ts">S18 25:53</cite> En el ejercicio 2, sin redondear, la retención es 38,9 % y el múltiplo 5,56. Cuando se descuenta a la misma meta de ROE, como en clase, el múltiplo se reduce a 1 ÷ ROE: 1 ÷ 12 % = 8,33 y 1 ÷ 18 % = 5,56 (cálculo propio).</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Clasificar la empresa por su retención<small>La clase da los cortes (0, 30, 70 y 100) y confirma que entre 30 % y 70 % la empresa es mixta; la asignación de los demás tramos es lectura de la descripción. <cite class="ts">S18 26:39–31:56</cite> <cite class="ts">Repaso 40:22–41:42</cite></small></caption>
+      <thead><tr><th scope="col">Retención (g ÷ ROE)</th><th scope="col">Tipo</th><th scope="col">Qué la caracteriza</th><th scope="col">Múltiplo precio-ganancia</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0 % a 30 %</th><td>Valor</td><td>Dividendos muy altos: el valor está hoy. Empresa muy segura.</td><td>Bajo</td></tr>
+        <tr><th scope="row">30 % a 70 %</th><td>Mixta (<span lang="en">blend</span>)</td><td>Pasa por ciclos; equilibra lo que retiene y lo que paga.</td><td>Intermedio</td></tr>
+        <tr><th scope="row">70 % a 100 %</th><td>Crecimiento</td><td>El valor depende del futuro; retiene mucho y el riesgo crece.</td><td>Muy alto</td></tr>
+        <tr><th scope="row">Más de 100 %</th><td>Expansión</td><td>Mucha incertidumbre; levanta capital todo el tiempo.</td><td>—</td></tr>
+        <tr><th scope="row">Menos de 0 %</th><td>Podría estar en problemas</td><td>Utilidad, dividendo o ROE negativos: hay que ver el flujo operativo.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn"><p><span class="tag">Advertencia sobre la capitalización</span>La capitalización es precio de mercado por número de acciones. El precio lleva el sesgo de las finanzas conductuales (exceso de optimismo, aversión a las pérdidas) y de la coyuntura (si la Reserva Federal no descarta más alzas, el mercado se vuelve más reservado), y el <span lang="en">float</span> que se negocia es generalmente menos del 10 % de las acciones: no es representativo. <cite class="ts">S18 15:01–17:55</cite></p></div>
+
+  <div class="tbl">
+    <table>
+      <caption>Cinco métodos de valoración<small>Todos, salvo los flujos, son preliminares: «nada va a sustituir el análisis de los flujos de caja y la sensibilización». <cite class="ts">S17 03:36–18:23; 56:48</cite></small></caption>
+      <thead><tr><th scope="col">Método</th><th scope="col">En qué consiste</th><th scope="col">Dónde se usa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Contable</th><td>Valor de la inversión inicial y valor de liquidación forzosa.</td><td>Piso, por si se materializa el peor escenario</td></tr>
+        <tr><th scope="row">Referencias externas</th><td>Transacciones comparables y múltiplos de mercado sobre ingresos, activos, patrimonio, utilidades o EBITDA.</td><td>Valoración preliminar; comparables en fusiones y adquisiciones</td></tr>
+        <tr><th scope="row">Flujos descontados</th><td>Dividendos (bolsa); flujo libre de la empresa con costo promedio ponderado si la relación deuda-capital es constante; flujo del accionista, al costo del capital apalancado, si no lo es.</td><td>El análisis definitivo</td></tr>
+        <tr><th scope="row"><span lang="en">Goodwill</span> o superrendimiento</th><td>Patrimonio contable × [1 + (ROE − r) ÷ r]. Es el exceso de valor atribuible a la gestión.</td><td>Reparto en fusiones</td></tr>
+        <tr><th scope="row">Valor contingente</th><td>Opciones reales: posponer, escalar o abandonar.</td><td>Proyectos con flexibilidad</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Ejercicio señalado para examen: patrimonio de 10 millones, rentabilidad sostenible de 13 % y mercado de 8 %. Factor = 1 + (13 − 8) ÷ 8 = 1,625, es decir, 16,25 millones (el resultado es cálculo propio; el profesor plantea la fórmula). <cite class="ts">S17 1:14:01</cite></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h4>Fusión: se reparte con el factor</h4><p>A rinde 15 % con patrimonio de 500; B rinde 12 % con 1.000. Factor a favor de la más rentable: 1 + (15 − 12) ÷ 12 = 1,25. A vale 625 y el total es 1.625, no 1.500. <cite class="ts">S17 15:35–17:09</cite> El reparto resultante, 38,5 % y 61,5 %, es cálculo propio.</p></div>
+    <div class="card"><h4>Adquisición: sin superrendimiento</h4><p>El comprador valora a la otra empresa tal como está y con su propia tasa: lo que para B vale 10 millones, para A vale 9,5. Aparte se negocia el reparto de las sinergias. <cite class="ts">S17 1:00:27–1:04:54</cite></p></div>
+    <div class="card"><h4>Cuánto aporta la estructura financiera</h4><p>Si la empresa vale 18 millones con su financiamiento y 14 sin él, 14 es el valor intrínseco del negocio y 4 lo que aporta la estructura financiera. <cite class="ts">S12 09:42–10:06</cite></p></div>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-fv">
+      <h3 id="h-fv">La ecuación de fuentes de valor</h3>
+      <p class="formula">ROE = ROI + [ROI − K<sub>d</sub> × (1 − t)] × D ÷ E</p>
+      <p>El profesor la llama «la ecuación más importante del mercado de valores». El primer término es la calidad del negocio; el segundo, la contribución de la estructura financiera. K<sub>d</sub> es el costo de la deuda y t la tasa de impuestos. La deuda solo crea valor si su costo es menor que el ROI. La variable clave, y pregunta de examen, es el ROI: «obsesivo, compulsivo con el ROI». <cite class="ts">S17 41:55</cite> <cite class="ts">S13 16:25–19:17</cite> <cite class="ts">S16 50:33</cite></p>
+    </section>
+    <section class="card" aria-labelledby="h-ab">
+      <h3 id="h-ab">Alfa y beta</h3>
+      <dl class="kv">
+        <dt>Alfa</dt><dd>Riesgo diversificable. Refleja la calidad de la gestión y se asocia al ROI. Mayor que cero: empresa consolidada que crea valor. Un alfa negativo no es rentabilidad negativa: es rendir por debajo del mercado. <cite class="ts">S16 17:38–21:08</cite></dd>
+        <dt>Beta</dt><dd>Riesgo sistémico, no diversificable. Menor que 1: menos sensible que el mercado. <cite class="ts">S16 18:00–19:59</cite></dd>
+      </dl>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 8 · FUNDAMENTOS ============ -->
+<section class="block" id="fundamentos" aria-labelledby="h-fund">
+  <p class="kicker">Sección 8</p>
+  <h2 id="h-fund">Los fundamentos del curso que sostienen el repaso</h2>
+  <p class="intro">El curso va de arriba hacia abajo: mundo, país, sistema financiero, empresa. Lo que sigue resume las sesiones 1 a 18 en cinco ejes: liquidez, tasas, instrumentos de deuda, renta variable y riesgos, con la regulación que los enmarca.</p>
+
+  <!-- Liquidez -->
+  <h3 id="eje-liquidez">Eje 1 · Liquidez y política monetaria</h3>
+  <div class="note ok"><p><span class="tag">Idea central</span>La autoridad monetaria solo controla la liquidez. Inyectarla baja las tasas; retirarla las sube. Su primer objetivo es la estabilidad de corto plazo, como condición del crecimiento de largo plazo. <cite class="ts">S1 20:52</cite> <cite class="ts">S2 36:06</cite> <cite class="ts">S5 10:13</cite></p></div>
+
+  <div class="tbl">
+    <table>
+      <caption>Los tres instrumentos del banco central<small>Con el encaje exige reservas; con el descuento da efectivo contra cartera de buena calidad. <cite class="ts">S3 52:08–1:04:33</cite> <cite class="ts">S4 02:45</cite></small></caption>
+      <thead><tr><th scope="col">Instrumento</th><th scope="col">Para inyectar liquidez</th><th scope="col">Para retirar liquidez</th><th scope="col">Canal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mercado abierto en bonos</th><td>Compra bonos: bajan las tasas</td><td>Vende bonos: suben las tasas</td><td>Directo, en bolsa</td></tr>
+        <tr><th scope="row">Mercado de divisas</th><td>Compra divisas: devaluación</td><td>Vende divisas: revaluación</td><td>Directo</td></tr>
+        <tr><th scope="row">Encaje y descuento</th><td>Baja el encaje o amplía el descuento: bajan las tasas de los préstamos</td><td>Sube el encaje o restringe el descuento: suben las tasas de los préstamos</td><td>Indirecto, por el sistema bancario</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Los cinco estados del mundo y qué hace la autoridad<small>En los extremos la política monetaria es ineficaz; en la condición normal es preventiva; con expectativas o crisis, correctiva. <cite class="ts">S2 03:55–13:59; 23:26–39:06; 58:49–1:03:11</cite></small></caption>
+      <thead><tr><th scope="col">Estado</th><th scope="col">Qué pasa</th><th scope="col">Acción de la autoridad</th><th scope="col">Inflación</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · Incertidumbre</th><td>Los conservadores se paralizan.</td><td>Ineficaz</td><td>—</td></tr>
+        <tr><th scope="row">2.1 · Potencial de crecimiento</th><td>Condición normal: hay capacidad para crecer.</td><td>Inyecta liquidez: bajan las tasas</td><td>De demanda</td></tr>
+        <tr><th scope="row">2.2 · Sobrecalentamiento</th><td>Uso de la capacidad sobre 90 % y desempleo cerca de 4 %.</td><td>Retira liquidez: suben las tasas</td><td>De costos</td></tr>
+        <tr><th scope="row">3.1 · Pesimismo del consumidor</th><td>Adelanta su consumo.</td><td>Retira liquidez</td><td>De expectativas</td></tr>
+        <tr><th scope="row">3.2 · Pesimismo del productor</th><td>Desacelera.</td><td>Retira liquidez</td><td>Inercial</td></tr>
+        <tr><th scope="row">4 · Crisis</th><td>Miseria del consumidor y escepticismo del productor.</td><td>Inyecta para restablecer la confianza; bajar las tasas no basta sin ella</td><td>Deflación</td></tr>
+        <tr><th scope="row">5 · Especulación</th><td>Se cree en la suerte, no en la buena práctica.</td><td>Ineficaz</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h4>Una sola ancla</h4><p>Se elige según dónde está el potencial de crecimiento. Afuera: el tipo de cambio, que protege ingresos. En el mercado interno: la inflación, que protege costos. En la estructura financiera: la tasa de interés. El dinero no es el ancla: la M es de medios de pago, y hay tantos que no se puede definir. <cite class="ts">S1 19:17–25:32; 40:26–47:12</cite></p></div>
+    <div class="card"><h4>Diagnóstico de país</h4><p>Cinco variables (crecimiento, empleo, inflación, tasa de interés y tipo de cambio) en series de 3 a 5 años. Se describen cambios de más de 10 % o nuevas tendencias y se contrastan con las proyecciones oficiales. Deuda sobre PIB en América Latina: más de 60 % preocupa y más de 80 % alarma. <cite class="ts">S3 10:40; 16:37–27:00</cite></p></div>
+    <div class="card"><h4>Dos dineros</h4><p>La base monetaria, que respalda el banco central, y los medios de pago, que crean los bancos al prestar. En clase: medios de pago de 200 sobre una base de 150, multiplicador de 1,33. Su valor depende de que se recuperen los créditos. <cite class="ts">S3 43:39–47:05</cite></p></div>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-reglas">
+      <h4 id="h-reglas">Tres reglas de consistencia</h4>
+      <dl class="kv">
+        <dt>Cantidad de dinero</dt><dd>Inflación + crecimiento = cambio en la liquidez + cambio en la velocidad. La expansión monetaria no debe superar la meta de inflación más el potencial de crecimiento. Ejemplo: liquidez 10 % y crecimiento 7 % dan inflación de 3 %. <cite class="ts">S6 15:41–29:33</cite></dd>
+        <dt>Paridad de compra</dt><dd>Devaluación de paridad = inflación doméstica − inflación de los socios relevantes. Si se devalúa menos que la paridad, la moneda queda fuerte: abarata las importaciones y encarece las exportaciones. Si se devalúa más, queda débil. <cite class="ts">S6 36:05–47:22</cite></dd>
+        <dt>Paridad de tasas</dt><dd>Tasa doméstica = tasa internacional + devaluación + prima de riesgo país. Se usa la tasa a un año. Ejemplo: 4 + 3 + 2 = 9. Con tipo de cambio casi fijo se lee al revés: 7 − 2 − 4 = 1 % de devaluación compatible. <cite class="ts">S6 50:12–59:19</cite></dd>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="h-fed">
+      <h4 id="h-fed">Cómo opera la Reserva Federal</h4>
+      <ul>
+        <li>La meta es la tasa de fondos federales: tasa a un día del mercado interbancario. <cite class="ts">S4 09:04</cite></li>
+        <li>Cuatro reuniones de política (marzo, junio, septiembre y diciembre) y cuatro de seguimiento: ocho al año, más las extraordinarias. Se mueve en pasos de 25 puntos base. <cite class="ts">S4 08:31–13:11</cite></li>
+        <li>Decir «el banco central bajó la tasa» está incompleto: hace operaciones de mercado abierto y la tasa es el resultado. <cite class="ts">S4 58:59–1:02:08</cite></li>
+        <li>Anuncia una meta y el mercado se ajusta solo si hay credibilidad: «ya el mercado lo había descontado». <cite class="ts">S4 1:03:27</cite></li>
+        <li>Alerta: una variación de más del 10 % frente a la meta es significativa. <cite class="ts">S1 54:26</cite> <cite class="ts">S2 1:05:49</cite></li>
+        <li>El banco central no financia directamente al gobierno. <cite class="ts">S3 38:04</cite></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Los términos del tipo de cambio no son sinónimos<small><cite class="ts">S7 05:58–16:08</cite></small></caption>
+      <thead><tr><th scope="col">Término</th><th scope="col">Horizonte</th><th scope="col">Se compara con</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Devaluación o revaluación</th><td>Hoy</td><td>El tipo de cambio nominal anterior.</td></tr>
+        <tr><th scope="row">Subvaluación o sobrevaluación</th><td>Corto plazo</td><td>La devaluación de paridad. Si se devalúa más que la paridad, la moneda está subvaluada (débil).</td></tr>
+        <tr><th scope="row">Depreciación o apreciación</th><td>Acumulado, largo plazo</td><td>Un año base. Índice de tipo de cambio real sobre 100: depreciada; bajo 100: apreciada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tasas -->
+  <h3 id="eje-tasas">Eje 2 · Tasas de interés y curva de rendimientos</h3>
+  <div class="cols">
+    <div class="card"><h4>Curva razonable</h4><p>Rendimiento a 1 año = inflación + prima de ahorro de 2 a 3 puntos. A 10 años se suma una prima de liquidez de 2 a 3 puntos. Con inflación de 4 %: entre 6 % y 7 % a un año y entre 8 % y 10 % a diez. La prima de ahorro es de 2 puntos en países industrializados y de 3 en los nuestros. Se construye con bonos soberanos cero cupón: no existe una curva corporativa. <cite class="ts">S4 35:37–49:54</cite> <cite class="ts">S7 18:53–20:41</cite></p></div>
+    <div class="card"><h4>Tres diferenciales: alerta, alarma y pánico</h4><p>10 años menos 3 meses: alerta, reacciona primero. 10 años menos 1 año: alarma, la curva se aplana. 10 años menos 2 años negativo: pánico, curva invertida. La inversión precedió las últimas siete recesiones. <cite class="ts">S9 02:52–06:11; 41:55</cite> <cite class="ts">S18 35:26</cite></p></div>
+    <div class="card"><h4>Quién mueve cada tramo</h4><p>El tramo corto lo mueve la autoridad, que busca estabilidad. El largo, los inversionistas de cartera: si se mueve, «se activaron las expectativas». Tres puntos de referencia: 1 día (liquidez), 1 año (presupuesto y gestión activa) y 10 años (financiamiento y expectativas). <cite class="ts">S4 54:46–1:04:36</cite> <cite class="ts">S7 20:52–28:53</cite></p></div>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Las siete formas de la curva<small><cite class="ts">S7 34:32–1:08:27</cite></small></caption>
+      <thead><tr><th scope="col">Curva</th><th scope="col">Entorno</th><th scope="col">Qué se ve</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">C1</th><td>Potencial de crecimiento</td><td>Baja la parte corta y luego la larga: la autoridad inyecta liquidez.</td></tr>
+        <tr><th scope="row">C2</th><td>Sobrecalentamiento</td><td>Sube toda la curva: primero la parte corta, por la autoridad, y luego la larga, cuando se venden los bonos largos. Caen los precios de los bonos y los índices de acciones.</td></tr>
+        <tr><th scope="row">C3</th><td>Expectativas activadas</td><td>Se aplana por la parte larga.</td></tr>
+        <tr><th scope="row">C4</th><td>Incertidumbre</td><td>Plana: el mismo rendimiento a 10 años que a 2.</td></tr>
+        <tr><th scope="row">C5</th><td>Antesala de crisis</td><td>Invertida: «anticipa la crisis».</td></tr>
+        <tr><th scope="row">C6</th><td>Plena crisis</td><td>Tasas muy bajas y pendiente pronunciada.</td></tr>
+        <tr><th scope="row">C7</th><td>Desconfianza o estampida</td><td>Pendiente muy pronunciada, sobre todo en el largo plazo.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">La salida de una crisis depende de cuánto crea el productor que dura el golpe: temporal, menos de un año, en V; recurrente, hasta dos años, en W; permanente, más de dos años, en L. <cite class="ts">S2 50:41–55:32</cite> Tres formas de anticipar las tasas, de más fuerte a más débil: fundamentos, expectativa mayoritaria (futuros y forwards) e historia. <cite class="ts">S4 30:02–31:58</cite></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-prob">
+      <h4 id="h-prob">Cuánto cree el mercado que cambiará la tasa</h4>
+      <p class="formula">P = (tasa implícita − tasa actual) ÷ Δi × D ÷ (D − d)</p>
+      <p>La tasa implícita del futuro de fondos federales es 100 menos su cotización. D son los días del mes y d los días de espera hasta la reunión. Ejemplo: (4 − 3,88) ÷ 0,25 × 31 ÷ 22 ≈ 68 %. El cambio Δi es de 25 puntos base o sus múltiplos, y la tasa actual es el punto medio del rango meta. Si el resultado supera 100 % no es un error: se prueba con 50 puntos base (113 % pasa a unos 57 %). El examen pide aplicarla, no demostrarla. <cite class="ts">S5 21:15–1:17:35</cite> <cite class="ts">S18 37:18</cite></p>
+    </section>
+    <section class="card" aria-labelledby="h-fwd">
+      <h4 id="h-fwd">Forward implícito y forward sintético</h4>
+      <p class="formula">f = (1 + R₂)² ÷ (1 + R₁) − 1</p>
+      <p>El implícito es lo que espera el mercado: con 4,60 % a un año y 4,80 % a dos, da 5 %. El sintético es la tasa que uno mismo se garantiza endeudándose a un año e invirtiendo a dos: la misma fórmula, con el costo de pedir prestado (4,85 %) en el denominador, da 4,75 %. <cite class="ts">S9 19:58–41:19; 1:11:05</cite></p>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>El color del mercado<small>Dónde cotiza el futuro frente al rango entre el forward sintético (4,75 %) y el implícito (5 %). <cite class="ts">S9 51:22–53:11; 1:12:30</cite></small></caption>
+      <thead><tr><th scope="col">Cotización</th><th scope="col">Lectura</th><th scope="col">Qué significa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Por debajo de 4,75 %</th><td>Verde: arbitraje</td><td>Ganancia segura; nace de asimetría de información o de un error de valoración.</td></tr>
+        <tr><th scope="row">Entre 4,75 % y 5 %</th><td>Amarillo: condición normal</td><td>Zona de cobertura.</td></tr>
+        <tr><th scope="row">Por encima de 5 %</th><td>Rojo: especulativo</td><td>El mercado paga más que la expectativa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Deuda -->
+  <h3 id="eje-deuda">Eje 3 · Instrumentos de deuda</h3>
+  <div class="note ok"><p><span class="tag">Regla de plazo</span>No decide hacia dónde va la tasa, sino de qué lado de la expectativa del mercado estoy. Si espero tasas más altas que el mercado: corto plazo y menor duración. Si espero tasas más bajas: largo plazo, mayor duración y venta antes del vencimiento. El plazo no es la duración: lo que se elige es la duración. <cite class="ts">S10 21:45–28:39</cite> <cite class="ts">S11 11:55</cite> <cite class="ts">S15 49:03</cite></p></div>
+
+  <div class="cols wide">
+    <div class="card"><h4>La regla con horizonte de 2 años</h4><p>Si espero alzas, compro a 1 año y reinvierto. Si espero bajas, compro a 3 años y vendo al cumplir 2, con ganancia de capital. Si no apuesto, compro a 2 años y mantengo al vencimiento. <cite class="ts">S9 15:14–16:49</cite></p></div>
+    <div class="card"><h4>Ejemplo con horizonte de 3 años</h4><p>Se compra un bono de 4 años con cupón de 2,15 % y se vende en el año 3. El forward a un año dentro de tres es (1 + R₄)⁴ ÷ (1 + R₃)³ − 1 = 2,60 %. Vendiendo a esa tasa el rendimiento es 2,01 %: en un mercado eficiente da igual, y solo gana quien espera una tasa menor. <cite class="ts">S15 51:46–56:49</cite></p></div>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-bono">
+      <h4 id="h-bono">El bono en cinco datos</h4>
+      <dl class="kv">
+        <dt>Rasgos</dt><dd>Monto, cupón, plazo y periodicidad. Un 10 % nominal con pago semestral es un cupón de 5 % por semestre. El quinto indicador es la duración. <cite class="ts">S4 37:53</cite> <cite class="ts">S10 34:03</cite> <cite class="ts">S11 01:25</cite></dd>
+        <dt>Rendimiento al vencimiento</dt><dd>La tasa interna de retorno si se mantiene hasta el final: gestión pasiva. <cite class="ts">S10 35:33</cite></dd>
+        <dt>Rendimiento corriente</dt><dd>Cupón sobre precio pagado: 100 ÷ 980 ≈ 10,2 %. <cite class="ts">S10 38:13</cite></dd>
+        <dt>Duración</dt><dd>Plazo promedio de los flujos, ponderado por su valor presente. Cupón bajo, más duración. <cite class="ts">S11 02:22</cite> <cite class="ts">S15 46:57</cite></dd>
+        <dt>Sensibilidad</dt><dd>Cambio porcentual del precio ≈ −duración ÷ (1 + r) × cambio en la tasa. El cambio va en decimales: 25 puntos base = 0,0025. <cite class="ts">S11 05:19</cite></dd>
+        <dt>Redención anticipada</dt><dd>Un bono a 10 años redimible a los 5 se valora como si fuera de 5. <cite class="ts">S15 18:10</cite></dd>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="h-swap">
+      <h4 id="h-swap">El swap de tasas</h4>
+      <ul>
+        <li>Intercambia flujos de intereses, no el principal. Con un bono de 1.000, tasa fija de 100 contra variable de 70: solo se paga la diferencia. <cite class="ts">S12 37:58</cite></li>
+        <li>Se cotiza la tasa fija. Las contrapartes están del mismo lado del balance, con expectativas opuestas. <cite class="ts">S15 24:04–28:17</cite></li>
+        <li>Lo usan sobre todo los emisores: la empresa busca estabilidad y cambia de tasa sin tocar el contrato original. Si cree que las tasas subirán, paga fijo; si cree que bajarán, paga variable. <cite class="ts">S12 45:54–47:20</cite> <cite class="ts">S15 1:03:01</cite></li>
+        <li>En clase el swap vale 6,6 sobre un nocional de 1.000: eso es lo que está en riesgo y lo que se paga para salirse, no los 1.000. <cite class="ts">S15 1:11:17–1:12:54</cite></li>
+        <li>Reducir riesgo cuesta: el swap «tiene un costo». <cite class="ts">S13 00:04</cite></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Forward frente a futuro<small><cite class="ts">S9 56:37–59:55</cite> <cite class="ts">S12 24:23</cite></small></caption>
+      <thead><tr><th scope="col">Criterio</th><th scope="col">Forward</th><th scope="col">Futuro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Dónde se negocia</th><td>Fuera de bolsa, a la medida</td><td>Mercado organizado, estandarizado</td></tr>
+        <tr><th scope="row">Riesgo de contraparte</th><td>Sí; se resuelve en juzgados</td><td>Reducido por margen inicial y margen de garantía</td></tr>
+        <tr><th scope="row">Cotización</th><td>Tasa pactada</td><td>Base de descuento: 96 equivale a 4 %; 97, a 3 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><p><span class="tag">Si me equivoco</span>Me cubro con opciones: quien teme que la tasa baje compra un piso; quien teme que suba, un techo. Con títulos largos y tasas al alza, un futuro fija la tasa y quita la ganancia; una opción limita la pérdida y deja la ganancia; esperar es la peor estrategia. <cite class="ts">S10 24:35–27:06</cite> <cite class="ts">S11 24:04–27:47</cite></p></div>
+
+  <!-- Renta variable -->
+  <h3 id="eje-rv">Eje 4 · Renta variable y camino de la empresa a la bolsa</h3>
+  <div class="tbl">
+    <table>
+      <caption>El ciclo financiero: cinco tipos de empresa<small>Es el ciclo al que alude el repaso cuando dice que «manda». <cite class="ts">S12 03:45–06:14</cite> <cite class="ts">S13 01:39–02:42</cite> <cite class="ts">S16 14:22</cite></small></caption>
+      <thead><tr><th scope="col">Etapa</th><th scope="col">Qué resuelve</th><th scope="col">Financiamiento típico</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · Emprendimiento</th><td>Incertidumbre</td><td>Capital propio</td></tr>
+        <tr><th scope="row">2 · Consolidación operativa</th><td>Eficacia y eficiencia</td><td>Préstamos</td></tr>
+        <tr><th scope="row">3 · Estabilización de flujos</th><td>Flujos predecibles</td><td>Bonos</td></tr>
+        <tr><th scope="row">4 · Ajuste de la estructura financiera</th><td>Calificación y prima de riesgo</td><td>Emisiones con <span lang="en">rating</span></td></tr>
+        <tr><th scope="row">5 · Oferta pública</th><td>Cuánto poner en el mercado y cuánto mantener</td><td>Acciones</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>El diagnóstico de la banca de inversión<small>Se compara la rentabilidad potencial con el rendimiento mínimo que exige el inversionista. El resultado son dos perfiles: uno de rentabilidad y otro de solvencia (riesgo de incumplimiento mínimo, bajo, medio, alto o máximo). <cite class="ts">S13 44:08–53:22</cite></small></caption>
+      <thead><tr><th scope="col">Calidad</th><th scope="col">Situación</th><th scope="col">Recomendación</th><th scope="col">¿Lista para la bolsa?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Baja</th><td>Rentabilidad por debajo del mínimo exigido</td><td>Mejorar la operación: eficacia y eficiencia</td><td>No</td></tr>
+        <tr><th scope="row">Media</th><td>Supera el mínimo</td><td>Explorar el potencial financiero</td><td>Bonos, en lugar de préstamos</td></tr>
+        <tr><th scope="row">Alta</th><td>Alfa mayor que cero</td><td>Considerar la oferta pública</td><td>Sí: acciones</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h4>Tres aclaraciones del diagnóstico</h4><ul>
+      <li>Un ROE negativo no es quiebra: importa el flujo. <cite class="ts">S13 42:39</cite></li>
+      <li>Una <span lang="en">blue chip</span> lo es por la calidad de su operación, no por la deuda. <cite class="ts">S13 48:50</cite></li>
+      <li>Nunca compararse con el promedio de la industria: sí con el competidor directo, el mejor de la industria y el propio presupuesto. <cite class="ts">S13 24:47</cite></li>
+    </ul></div>
+    <div class="card"><h4>Cinco indicadores clave</h4><p>Tres metas operativas: rentabilidad contable, razón de efectivo y cobertura del servicio de la deuda. Dos objetivos financieros: razón de pago de dividendos y múltiplo sobre el valor en libros. <cite class="ts">S16 02:35–03:33</cite></p></div>
+    <div class="card"><h4>Qué compra el inversionista según el panorama</h4><p>Positivo: bonos y acciones de empresas. Negativo: banca, grado de inversión y <span lang="en">blue chips</span>. Crisis: oro, bienes raíces, inversiones alternativas u otros mercados. <cite class="ts">S1 32:02–33:59</cite> <cite class="ts">S7 30:19–31:12</cite></p></div>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Banca frente a bolsa<small>Más del 70 % del financiamiento de capital de las empresas pasa por las bolsas; en el mundo industrializado, entre 80 % y 90 %. <cite class="ts">S7 29:34</cite> <cite class="ts">S12 02:31</cite> Comparación: <cite class="ts">S1 27:09–28:21; 56:27–57:25</cite></small></caption>
+      <thead><tr><th scope="col">Criterio</th><th scope="col">Banca</th><th scope="col">Bolsa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tipo de mercado</th><td>De instituciones: intermediación</td><td>De instrumentos: captación directa</td></tr>
+        <tr><th scope="row">Quién asume el riesgo</th><td>El banco</td><td>El inversionista, que mira la calificación</td></tr>
+        <tr><th scope="row">De qué vive</th><td>Margen: tasa de préstamos menos tasa de depósitos</td><td>Los puestos de bolsa, de comisiones</td></tr>
+        <tr><th scope="row">Instrumento</th><td>Préstamo amortizable</td><td>Bono o acción</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Riesgos -->
+  <h3 id="eje-riesgos">Eje 5 · Riesgos</h3>
+  <div class="tbl">
+    <table>
+      <caption>Los tres riesgos de tasa de interés<small><cite class="ts">S9 32:49</cite> <cite class="ts">S10 41:38–1:01:29</cite></small></caption>
+      <thead><tr><th scope="col">Riesgo</th><th scope="col">Qué afecta</th><th scope="col">A quién le importa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">De mercado</th><td>El valor presente: si suben las tasas, el bono vale menos.</td><td>Quien hace gestión activa y vende antes del vencimiento</td></tr>
+        <tr><th scope="row">De reinversión</th><td>El valor futuro: a qué tasa se reinvierten los flujos.</td><td>Inversionistas jóvenes y fondos de pensión</td></tr>
+        <tr><th scope="row">De exposición neta</th><td>El patrimonio: depende de la diferencia de montos, la brecha de duración y el apalancamiento.</td><td>Bancos e inversionistas apalancados</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-gap">
+      <h4 id="h-gap">Cuánto del patrimonio está en riesgo</h4>
+      <p class="formula">Brecha ajustada = D<sub>A</sub> − (P ÷ A) × D<sub>P</sub></p>
+      <p>La duración de los activos menos la de los pasivos, esta última ponderada por pasivos sobre activos. El cambio porcentual del patrimonio es −brecha ajustada ÷ (1 + i) × cambio en la tasa × (activos ÷ patrimonio). <cite class="ts">S11 35:22–38:36</cite></p>
+      <p>Ejemplo: activos 120, pasivos 40, patrimonio 80. Bajan las tasas: los activos suben a 130 y los pasivos a 45. La ganancia de 5 es 4,17 % sobre la cartera pero 6,25 % sobre el patrimonio, que es el reclamante residual. <cite class="ts">S10 49:28–1:00:01</cite></p>
+    </section>
+    <section class="card" aria-labelledby="h-cp">
+      <h4 id="h-cp">Crédito no es contraparte</h4>
+      <dl class="kv">
+        <dt>Riesgo de crédito</dt><dd>«No tengo para pagarlo.»</dd>
+        <dt>Riesgo de contraparte</dt><dd>La otra parte no quiere honrar su obligación. Se cubre con margen inicial y de mantenimiento, valorando a diario. <cite class="ts">S9 37:33</cite> <cite class="ts">S12 40:12</cite></dd>
+        <dt>Riesgo de competitividad</dt><dd>Con tasa fija, si las tasas bajan, la competencia con tasa variable paga menos intereses. <cite class="ts">S12 31:10</cite></dd>
+        <dt>Volatilidad</dt><dd>No es la desviación estándar a secas: se ajusta por el nivel de confianza, a dos colas (1,96 al 95 %). <cite class="ts">S15 44:45–46:10</cite></dd>
+      </dl>
+    </section>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Endeudamiento: cinco puntos de referencia<small><cite class="ts">S13 28:53–34:10</cite></small></caption>
+      <thead><tr><th scope="col">Punto</th><th scope="col">Condición</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mínimo</th><td>Endeudarse tiene sentido si el ROI es al menos el costo efectivo de la deuda.</td></tr>
+        <tr><th scope="row">Óptimo</th><td>Máximo exceso de la rentabilidad potencial sobre el rendimiento mínimo exigido.</td></tr>
+        <tr><th scope="row">Máximo</th><td>Punto de rentabilidad máxima.</td></tr>
+        <tr><th scope="row">Límite</th><td>El ROE iguala el mínimo que exige el inversionista.</td></tr>
+        <tr><th scope="row">Crítico</th><td>El ROI iguala el costo de la deuda después de impuestos: se paga la deuda, pero ya se comprometió el retorno del accionista.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">En la simulación del caso Blaine Kitchenware, la deuda máxima no coincide con la máxima creación de valor: existe un endeudamiento óptimo. Escenario ideal: la liquidez baja de 67 % a cerca de 22 % de los ingresos, con deuda sobre capital de 1,38, ROE cercano a 21 % y precio de 48. <cite class="ts">S17 31:53–51:39</cite> Zonas, de mejor a peor: paraíso, valle fértil, terreno árido, borde del abismo e inframundo. <cite class="ts">S13 34:54–37:58</cite></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-estrategia">
+      <h4 id="h-estrategia">Estrategia financiera</h4>
+      <p>Liquidez y endeudamiento elegidos a la vez que la operación, para maximizar la creación de valor. En el caso Blaine: empresa de marca que vende 20 % más caro que su competencia, sin deuda y con efectivo equivalente a 67 % de los ingresos. Recupera valor con deuda porque cuesta menos que el ROI; el tesorero propone bajar la liquidez a 30 %. <cite class="ts">S16 11:36–13:51; 38:00–51:34</cite></p>
+    </section>
+    <div class="tbl" style="margin:0">
+      <table style="min-width:320px">
+        <caption>Factor de descuento por perfil de riesgo<small>Ajusta el ingreso esperado y da el escenario conservador, «lo mínimo». Lo óptimo es simular. <cite class="ts">S16 06:32–07:29; 18:40–19:43</cite></small></caption>
+        <thead><tr><th scope="col">Riesgo</th><th scope="col" class="num">Factor</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bajo</th><td class="num">1,10</td></tr>
+          <tr><th scope="row">Medio</th><td class="num">1,25</td></tr>
+          <tr><th scope="row">Alto</th><td class="num">1,35</td></tr>
+          <tr><th scope="row">Extremo</th><td class="num">1,50</td></tr>
+          <tr><th scope="row">Especulativo</th><td class="num">1,65 o más</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Regulación -->
+  <h3 id="eje-reg">Marco · Regulación y estructura del mercado</h3>
+  <div class="card">
+    <dl class="kv">
+      <dt>La bolsa</dt><dd>Plataforma regulada, con custodia (quién es el dueño) y cámara de compensación. Solo operan puestos de bolsa o casas de valores. <cite class="ts">S1 1:06:11–1:08:24</cite></dd>
+      <dt>Quién asesora a quién</dt><dd>La banca de inversión asesora a los emisores; las casas de valores, a los inversionistas. Ambas viven de comisiones y no buscan quedarse con los activos. <cite class="ts">S13 00:39</cite> <cite class="ts">S1 1:10:40</cite></dd>
+      <dt>Umbrales de propiedad</dt><dd>Minoritario: no más del 3 %, sumando su grupo de afinidad o consanguinidad. Accionista significativo: más del 30 %. Son los mismos cortes que reaparecen en la venta relevante y en la toma de control. <cite class="ts">S1 30:28; 1:12:17</cite></dd>
+      <dt>Los mercados</dt><dd>Cuatro principales: dinero (de 1 a 30 días, nunca más de 180), bancario, valores y divisas. Tres complementarios: derivados financieros, derivados de mercancías y seguros. <cite class="ts">S1 54:55–1:00:38</cite></dd>
+      <dt>Calificaciones</dt><dd>Una opinión externa con metodología propia; los modelos internos se basan en análisis fundamental. <cite class="ts">S13 03:21</cite></dd>
+      <dt>Mercados organizados</dt><dd>Margen inicial y ajuste diario reducen el riesgo de contraparte. <cite class="ts">S15 1:12:18</cite></dd>
+      <dt>Arbitraje no es distorsión</dt><dd>El arbitraje nace de información asimétrica o de un error de valoración; la distorsión es generalmente regulatoria. <cite class="ts">S9 1:01:00; 1:09:15</cite></dd>
+    </dl>
+  </div>
+
+  <!-- Mapa -->
+  <h3 id="mapa" style="margin-top:24px">Mapa de sesiones</h3>
+  <div class="tbl">
+    <table>
+      <caption>Qué aporta cada sesión al repaso<small>No hay grabación de las sesiones 8 y 14 en la carpeta.</small></caption>
+      <thead><tr><th scope="col">Sesión</th><th scope="col">Idea central</th><th scope="col">Conexión con el repaso</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Cinco agentes, tres macroprecios (inflación, tipo de cambio, tasa) y un sistema financiero.</td><td>Las cinco funciones de la banca de inversión y cómo funciona la bolsa.</td></tr>
+        <tr><th scope="row">2</th><td>Cinco estados del mundo; acción preventiva o correctiva.</td><td>Los perfiles de inversionista.</td></tr>
+        <tr><th scope="row">3</th><td>Diagnóstico de país con cinco variables; balance del banco central.</td><td>Mercado primario y secundario.</td></tr>
+        <tr><th scope="row">4</th><td>La Reserva Federal fija una meta y opera; lectura de la curva.</td><td>Tasa de interés no es rendimiento: el rendimiento nace de comprar y vender títulos.</td></tr>
+        <tr><th scope="row">5</th><td>Futuros de fondos federales y probabilidad de un cambio de tasa.</td><td>Umbral de probabilidad de cada perfil.</td></tr>
+        <tr><th scope="row">6</th><td>Las tres reglas: cantidad de dinero, paridad de compra, paridad de tasas.</td><td>Bajar el costo del financiamiento es una ventaja competitiva.</td></tr>
+        <tr><th scope="row">7</th><td>Términos del tipo de cambio y siete curvas de rendimiento.</td><td>Los inversionistas de cartera mueven el mercado.</td></tr>
+        <tr><th scope="row">9</th><td>Forward implícito, forward sintético y color del mercado.</td><td>Menos del 10 % de las acciones está en flotación; el volumen alto es rotación de esas mismas acciones.</td></tr>
+        <tr><th scope="row">10</th><td>Corto o largo plazo según el lado de la expectativa; tres riesgos de tasa.</td><td>Anuncia el caso Blaine y los tipos de oferta.</td></tr>
+        <tr><th scope="row">11</th><td>Duración y brecha: patrimonio en riesgo.</td><td>Alfa como calidad de la operación.</td></tr>
+        <tr><th scope="row">12</th><td>La empresa busca estabilidad; swap de tasas.</td><td>Los cinco tipos de empresa del ciclo financiero.</td></tr>
+        <tr><th scope="row">13</th><td>Diagnóstico, fuentes de valor y puntos de endeudamiento.</td><td>Condiciones y pecados de la deuda; cuándo considerar la oferta pública.</td></tr>
+        <tr><th scope="row">15</th><td>Estrategias con bonos; valoración del swap.</td><td>Mercado perfecto frente a finanzas conductuales.</td></tr>
+        <tr><th scope="row">16</th><td>Escenarios, alfa y beta; el caso Blaine.</td><td>«Eso es lo que le diría un banco de inversión.»</td></tr>
+        <tr><th scope="row">17</th><td>Cinco métodos de valoración; fusiones y adquisiciones.</td><td>Oferta hostil y <span lang="en">goodwill</span>.</td></tr>
+        <tr><th scope="row">18</th><td>La ficha de Gordon-Shapiro y la clasificación por retención.</td><td>Primera parte de la misma clase del repaso.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ GLOSARIO ============ -->
+<section class="block" id="glosario" aria-labelledby="h-glos">
+  <p class="kicker">Referencia rápida</p>
+  <h2 id="h-glos">Glosario</h2>
+  <dl class="gloss">
+    <div><dt>Alfa</dt><dd>Exceso de rendimiento atribuible a la calidad de la gestión; riesgo diversificable.</dd></div>
+    <div><dt>Beta</dt><dd>Sensibilidad al mercado; riesgo sistémico, no diversificable.</dd></div>
+    <div><dt><span lang="en">Bid</span> y <span lang="en">ask</span></dt><dd>Precio que se ofrece pagar y precio al que se quiere vender.</dd></div>
+    <div><dt>Cierre aleatorio</dt><dd>Fin de la subasta en un instante impredecible dentro de un margen corto, para evitar manipulación.</dd></div>
+    <div><dt>Colocación privada</dt><dd>Venta de deuda o acciones a inversionistas específicos, sin hacer públicos los títulos.</dd></div>
+    <div><dt>Desequilibrio</dt><dd>Órdenes que quedan sin negociar a un precio dado.</dd></div>
+    <div><dt>Distribución suficiente</dt><dd>Objetivo de tener al menos 25 % de las acciones en circulación.</dd></div>
+    <div><dt>Duración</dt><dd>Plazo promedio de los flujos de un bono, ponderado por su valor presente.</dd></div>
+    <div><dt><span lang="en">Engagement letter</span></dt><dd>Contrato que fija alcance, exclusividad, confidencialidad y honorarios del banco.</dd></div>
+    <div><dt><span lang="en">Float</span></dt><dd>Acciones en circulación disponibles para negociarse.</dd></div>
+    <div><dt>Forward implícito</dt><dd>Tasa futura que se deduce de la curva: lo que espera el mercado.</dd></div>
+    <div><dt>Forward sintético</dt><dd>Tasa futura que uno mismo se garantiza endeudándose a un plazo e invirtiendo a otro.</dd></div>
+    <div><dt><span lang="en">Goodwill</span> o superrendimiento</dt><dd>Exceso de valor sobre el patrimonio contable por rendir más que el mercado.</dd></div>
+    <div><dt><span lang="en">Greenshoe</span></dt><dd>Opción de sobreasignar hasta 15 % adicional para estabilizar el precio tras la salida.</dd></div>
+    <div><dt>Hecho relevante</dt><dd>Información que debe comunicarse al regulador, como un cambio importante de propiedad.</dd></div>
+    <div><dt><span lang="en">Lock-up</span></dt><dd>Período en que directivos y fundadores no pueden vender tras la OPI.</dd></div>
+    <div><dt>Mandato y solicitud</dt><dd>El mandato es una orden inicial revocable; la solicitud ya es en firme.</dd></div>
+    <div><dt>OPA</dt><dd>Oferta pública de adquisición: comprar acciones de una empresa cotizada para controlarla.</dd></div>
+    <div><dt>OPI</dt><dd>Oferta pública inicial: la primera salida a bolsa.</dd></div>
+    <div><dt>OPS</dt><dd>Oferta pública de suscripción: acciones nuevas para captar capital.</dd></div>
+    <div><dt>OPV</dt><dd>Oferta pública de venta: accionistas venden acciones que ya existen.</dd></div>
+    <div><dt>Prorrateo</dt><dd>Reparto proporcional cuando la demanda supera la oferta.</dd></div>
+    <div><dt>Prospecto o folleto</dt><dd>Documento que el regulador aprueba con la información, los riesgos y las proyecciones de la emisión.</dd></div>
+    <div><dt>Razón de pago</dt><dd>Parte de la utilidad que se reparte como dividendo; el resto es la retención.</dd></div>
+    <div><dt><span lang="en">Road show</span></dt><dd>Presentación de la emisión a inversionistas para medir su interés.</dd></div>
+    <div><dt>Suscripción (<span lang="en">underwriting</span>)</dt><dd>Compromiso del banco de colocar o adquirir la emisión.</dd></div>
+    <div><dt>Swap de tasas</dt><dd>Intercambio de flujos de interés, fijo contra variable, sin intercambiar el principal.</dd></div>
+    <div><dt>Volumen cruzable</dt><dd>El mínimo entre lo que se quiere comprar y lo que se quiere vender a un precio.</dd></div>
+  </dl>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section class="block" id="fuentes" aria-labelledby="h-fuentes">
+  <p class="kicker">Método</p>
+  <h2 id="h-fuentes">Fuentes y límites</h2>
+  <div class="cols wide">
+    <section class="card" aria-labelledby="h-src">
+      <h3 id="h-src">Qué se revisó</h3>
+      <dl class="kv">
+        <dt>Repaso</dt><dd>Transcripción «Repaso Sesión: banca de inversión, ofertas públicas y negociación bursátil» (00:00 a 42:50). Es el eje del documento.</dd>
+        <dt>S1 a S18</dt><dd>Las 16 transcripciones de clase de la carpeta: sesiones 1 a 7, 9 a 13 y 15 a 18. La de la Sesión 18 termina en 44:03, antes del receso; el repaso es su segunda parte.</dd>
+        <dt>Notas</dt><dd>Tres notas técnicas del profesor Arnoldo R. Camacho: «Banca de inversión y oferta pública inicial», «Comparativo de operaciones bursátiles» y «Determinación de precios en el mercado de valores».</dd>
+        <dt>Guía</dt><dd><a href="https://jvelezmalo97.github.io/Index.MC.html/">Guía de estudio en HTML</a> del curso, usada para contrastar cifras y como referencia de color.</dd>
+        <dt>Verificación</dt><dd>En una segunda lectura se comprobaron, una por una, unas 170 citas contra su transcripción. Se corrigieron la ecuación de fuentes de valor, la descripción de la curva C2 y una decena de atribuciones.</dd>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="h-lim">
+      <h3 id="h-lim">Lecturas dudosas del audio</h3>
+      <p>Las transcripciones son automáticas. Donde el audio no era claro se eligió la lectura que cuadra con las cifras o con la nota técnica:</p>
+      <ul>
+        <li>«CAE y CADE» en la bolsa <cite class="ts">Repaso 10:48</cite>: se leyó como medidas académicas de costo de capital.</li>
+        <li>El costo efectivo de la emisión al 7 % <cite class="ts">Repaso 05:21</cite>: la cifra final no se entiende; solo consta que es mayor.</li>
+        <li>La acción «en 14 %» <cite class="ts">Repaso 16:45</cite>: se leyó como precio de 14.</li>
+        <li>Venta de «más del 3 %» <cite class="ts">Repaso 20:51</cite> y oferta por «más del 100 %» <cite class="ts">Repaso 26:36</cite>: se leyeron como venta de un accionista no minoritario y oferta por la totalidad.</li>
+        <li>El tope del tramo minorista se oye como «precio mínimo» y como «tope máximo» <cite class="ts">Repaso 23:52–24:48</cite>: se siguió la lectura de tope.</li>
+        <li>En «todo o nada», la clase habla de un mínimo de interés y la nota técnica de colocar el 100 %: la tabla sigue la nota.</li>
+        <li>Al final de la Sesión 18 la estrategia ante tasas al alza se oye contradictoria <cite class="ts">S18 43:04–43:26</cite>: vale la regla de las sesiones 10, 11 y 15.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Síntesis de estudio elaborada a partir de las grabaciones de clase del curso Instituciones Financieras y Mercado de Capitales (MBA, Módulo 9, INCAE). Las transcripciones son automáticas: ante cualquier diferencia, prevalece la diapositiva o la nota técnica del profesor. No es asesoría de inversión.</p>
+  </div>
+</footer>
+</body>
+</html>
