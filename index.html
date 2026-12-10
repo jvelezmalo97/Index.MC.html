@@ -112,6 +112,37 @@ tfoot td{font-size:.84rem;color:var(--muted);background:var(--paper)}
 .bar{height:9px;border-radius:0 4px 4px 0;min-width:2px}
 .bar.buy,.legend .buy{background:var(--wine-mark)} .bar.sell,.legend .sell{background:var(--olive)}
 
+/* Buscador: icono en el menú que se expande a barra; resultados con contexto */
+.toc>.wrap:first-child{display:flex;align-items:center;gap:6px}
+.toc ol{flex:1;min-width:0}
+.sbtn{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--wine);display:grid;place-items:center;cursor:pointer}
+.sbtn[hidden]{display:none}
+.sbtn:hover{background:var(--sand-tint)}
+.sbtn:focus-visible,.sres button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbar{display:none;flex:1;min-width:0;align-items:center;gap:6px;padding:7px 0;margin:0}
+.toc.searching ol,.toc.searching .sopen{display:none}
+.toc.searching .sbar{display:flex}
+.sbar input{flex:1;min-width:0;font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.sbar input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.scount{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sres{display:none;position:relative;list-style:none;margin:0;padding:0;max-height:min(42vh,360px);overflow-y:auto;border-top:1px solid var(--line)}
+.toc.searching .sres:not(:empty){display:block}
+.sres li{margin:0;border-bottom:1px solid var(--line)}
+.sres li:last-child{border-bottom:0}
+.sres button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:9px 10px;cursor:pointer;color:var(--ink2)}
+.sres button:hover,.sres button[aria-current=true]{background:var(--gold-tint)}
+.sres button[aria-current=true]{box-shadow:inset 3px 0 0 var(--gold)}
+.sres .where{display:block;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1px}
+.sres .snip{display:block;font-size:.9rem;line-height:1.45}
+.sres .more{padding:9px 10px;font-size:.84rem;color:var(--muted)}
+mark{background:none;color:var(--wine);font-weight:650;box-shadow:inset 0 -2px 0 var(--gold)}
+.hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+tr.hit,caption.hit{outline:0} tr.hit>*,caption.hit{background:var(--gold-tint)} caption.hit{box-shadow:inset 3px 0 0 var(--gold)}
+.toc.searching{background:var(--paper)}
+@media (pointer:coarse){.sbtn{width:44px;height:44px}}
+@media (max-width:480px){.scount{display:none}}
+
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.86rem}
 @media (max-width:560px){dl.kv{grid-template-columns:1fr} dl.kv dd{border-top:0;padding-top:0} .hero .wrap{padding-top:28px}}
 @media (pointer:coarse){.toc a{padding:12px 14px}} /* pantallas táctiles: botones del menú de 44 px de alto */
@@ -137,6 +168,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
 
 <nav class="toc" aria-label="Secciones">
   <div class="wrap">
+    <button class="sbtn sopen" type="button" aria-label="Buscar en el documento" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
     <ol>
       <li><a href="#sintesis">Síntesis</a></li>
       <li><a href="#examen">Examen</a></li>
@@ -151,7 +183,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
       <li><a href="#glosario">Glosario</a></li>
       <li><a href="#fuentes">Fuentes</a></li>
     </ol>
+    <form class="sbar" role="search">
+      <input type="search" aria-label="Buscar en el documento" placeholder="Busca una palabra o una frase" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span class="scount" aria-live="polite"></span>
+      <button class="sbtn sprev" type="button" aria-label="Resultado anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="sbtn snext" type="button" aria-label="Resultado siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="sbtn sclose" type="button" aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
   </div>
+  <div class="wrap"><ul class="sres" aria-label="Resultados de la búsqueda"></ul></div>
 </nav>
 
 <main id="contenido" class="wrap">
@@ -1063,5 +1103,99 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
     <p>Síntesis de estudio elaborada a partir de las grabaciones de clase del curso Instituciones Financieras y Mercado de Capitales (MBA, Módulo 9, INCAE). Las transcripciones son automáticas: ante cualquier diferencia, prevalece la diapositiva o la nota técnica del profesor. No es asesoría de inversión.</p>
   </div>
 </footer>
+<script>
+/* Buscador del documento: sin librerías. Ignora mayúsculas y tildes. */
+(function(){
+  var toc=document.querySelector('.toc'),main=document.querySelector('main');
+  var openBtn=toc.querySelector('.sopen'),input=toc.querySelector('.sbar input'),count=toc.querySelector('.scount'),list=toc.querySelector('.sres');
+  var MAX=80,units=null,res=[],total=0,cur=-1,hit=null;
+  var SEL='h2,h3,h4,caption,p,li,dt,tbody tr,tfoot td';
+
+  // Quita tildes y mayúsculas sin cambiar la longitud, para que las posiciones sirvan en el texto original.
+  function norm(s){var n='';for(var ch of s){var b=ch.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();n+=b.length===ch.length?b:ch}return n}
+  function clean(s){return s.replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim()}
+  // Texto de un elemento, separando las piezas que en pantalla van aparte (etiquetas, citas, cifras).
+  function txt(el){var s='';el.childNodes.forEach(function(n){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1)s+=n.matches('.tag,.ts,small,.kpi span,.steps b,dd')?' '+txt(n)+' ':txt(n)});return s}
+  function where(el){
+    var sec=el.closest('section.block'),top=sec&&sec.querySelector('h2'),sub='';
+    for(var k=el;k&&k.parentNode!==sec;)k=k.parentNode;            // hijo directo de la sección
+    for(;k;k=k.previousElementSibling)if(k.tagName==='H3'){top=k;break}  // subtítulo «Eje n» anterior
+    var tb=el.closest('table');
+    if(tb&&tb.caption&&el.tagName!=='CAPTION')sub=[].filter.call(tb.caption.childNodes,function(n){return n.nodeName!=='SMALL'}).map(function(n){return n.textContent}).join('');
+    else{var box=el.closest('.card,.note'),h=box&&box.querySelector('h3,h4,.tag');if(h&&h!==el&&!h.contains(el))sub=h.textContent}
+    if(top===el)top=el.tagName==='H2'?null:sec.querySelector('h2');
+    return [top?top.textContent:'',sub].map(clean).filter(Boolean).join(' › ')
+  }
+  function build(){
+    units=[];
+    main.querySelectorAll(SEL).forEach(function(el){
+      var tr=el.tagName==='TR';
+      if(el.closest('[aria-hidden=true]')||(!tr&&(el.closest('tbody')||el.querySelector(SEL))))return;
+      var raw=tr?[].map.call(el.cells,function(c){return clean(txt(c))}).filter(Boolean).join(' · ')
+             :el.tagName==='DT'?txt(el)+': '+(el.nextElementSibling?txt(el.nextElementSibling):''):txt(el);
+      var t=clean(raw);if(t)units.push({el:el,t:t,n:norm(t),w:where(el)});
+    });
+  }
+  function snippet(u,q,words){
+    var p=u.n.indexOf(q);if(p<0)p=u.n.indexOf(words[0]);
+    var a=Math.max(0,p-70),b=Math.min(u.t.length,p+150);
+    if(a>0){var s=u.t.indexOf(' ',a);if(s>-1&&s<p)a=s+1}
+    if(b<u.t.length){var e=u.t.lastIndexOf(' ',b);if(e>p+q.length)b=e}
+    var span=document.createElement('span');span.className='snip';
+    var slice=u.t.slice(a,b),ns=u.n.slice(a,b),i=0;
+    var re=new RegExp((u.n.indexOf(q)>-1?[q]:words).slice().sort(function(x,y){return y.length-x.length}).map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g'),m;
+    if(a>0)span.append('… ');
+    while((m=re.exec(ns))){span.append(slice.slice(i,m.index));var mk=document.createElement('mark');mk.textContent=slice.slice(m.index,m.index+m[0].length);span.append(mk);i=m.index+m[0].length}
+    span.append(slice.slice(i));if(b<u.t.length)span.append(' …');
+    return span
+  }
+  function status(){count.textContent=!total?(norm(input.value.trim()).length>1?'Sin resultados':''):(cur<0?total+(total===1?' resultado':' resultados'):(cur+1)+' de '+res.length)}
+  function run(){
+    if(!units)build();
+    var q=norm(clean(input.value)),words=q.split(' ').filter(function(w){return w.length>2});if(!words.length)words=[q];
+    list.textContent='';res=[];total=0;cur=-1;clearHit();
+    if(q.length>1){
+      var all=units.filter(function(u){return words.every(function(w){return u.n.indexOf(w)>-1})});
+      total=all.length;
+      // la frase exacta primero; después, los bloques que contienen todas las palabras, en orden de lectura
+      res=all.filter(function(u){return u.n.indexOf(q)>-1}).concat(all.filter(function(u){return u.n.indexOf(q)<0})).slice(0,MAX);
+      res.forEach(function(u,i){
+        var li=document.createElement('li'),b=document.createElement('button'),w=document.createElement('span');
+        b.type='button';w.className='where';w.textContent=u.w||'Título de sección';b.append(w,snippet(u,q,words));
+        b.addEventListener('click',function(){go(i)});li.append(b);list.append(li);
+      });
+      if(total>MAX){var more=document.createElement('li');more.className='more';more.textContent='Se muestran '+MAX+' de '+total+'. Escribe algo más preciso.';list.append(more)}
+    }
+    list.scrollTop=0;status();
+  }
+  function clearHit(){if(hit){hit.classList.remove('hit');hit=null}}
+  function go(i){
+    if(!res.length)return;
+    cur=(i+res.length)%res.length;
+    [].forEach.call(list.querySelectorAll('button'),function(b,k){if(k===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    var li=list.children[cur];list.scrollTop=li.offsetTop-(list.clientHeight-li.offsetHeight)/2;
+    clearHit();hit=res[cur].el;hit.classList.add('hit');
+    // salto directo: en un documento largo el desplazamiento animado tarda demasiado
+    var root=document.documentElement;root.style.scrollBehavior='auto';
+    window.scrollTo(0,hit.getBoundingClientRect().top+window.scrollY-toc.offsetHeight-18);root.style.scrollBehavior='';
+    status();
+  }
+  function open(){toc.classList.add('searching');openBtn.setAttribute('aria-expanded','true');input.focus();input.select()}
+  function close(){toc.classList.remove('searching');openBtn.setAttribute('aria-expanded','false');clearHit();openBtn.focus()}
+
+  openBtn.hidden=false;
+  openBtn.addEventListener('click',open);
+  toc.querySelector('.sclose').addEventListener('click',close);
+  toc.querySelector('.sprev').addEventListener('click',function(){go(cur-1)});
+  toc.querySelector('.snext').addEventListener('click',function(){go(cur+1)});
+  toc.querySelector('.sbar').addEventListener('submit',function(e){e.preventDefault()});
+  input.addEventListener('input',run);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close()}
+    else if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();go(e.key==='ArrowUp'||(e.key==='Enter'&&e.shiftKey)?(cur<0?-1:cur-1):cur+1)}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();open()}});
+})();
+</script>
 </body>
 </html>
